@@ -5,7 +5,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Flights.Airplanes;
 
-namespace Users;
+namespace Flights;
 
 public static class Config
 {
