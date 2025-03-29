@@ -2,15 +2,10 @@ using Aspire.Hosting;
 
 var builder = DistributedApplication.CreateBuilder(args);
 
-var rabbitCommand = builder
-    .AddRabbitMQ("rabbitCommand")
+var rabbit = builder
+    .AddRabbitMQ("rabbit")
     .WithAnnotation(new ContainerImageAnnotation { Image = "rabbitmq:3-management" })
     .WithEndpoint(name: "management", scheme: "http", targetPort: 15672);
-
-var rabbitEvent = builder
-    .AddRabbitMQ("rabbitEvent")
-    .WithAnnotation(new ContainerImageAnnotation { Image = "rabbitmq:3-management" })
-    .WithEndpoint(name: "management", scheme: "http", targetPort: 15673);
 
 var postgres = builder
     .AddPostgres("postgres")
@@ -18,8 +13,8 @@ var postgres = builder
     .WithBindMount(
         "./Postgres/Init",
         "/docker-entrypoint-initdb.d")
-    //.WithPgAdmin()
-    .WithPgWeb();
+    .WithPgAdmin()
+    .WithPgWeb(x => x.WithExternalHttpEndpoints().PublishAsContainer());
 
 var usersDb = postgres.AddDatabase("users");
 var ordersDb = postgres.AddDatabase("orders");
@@ -30,6 +25,6 @@ var ticketsDb = postgres.AddDatabase("tickets");
 builder
     .AddProject<Projects.Users_Api>("users-api") 
     .WithReference(usersDb)
-    .WithReference(rabbitCommand);
+    .WithReference(rabbit);
 
 builder.Build().Run();

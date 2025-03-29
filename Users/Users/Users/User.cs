@@ -1,4 +1,5 @@
 ﻿using Core.Marten.Aggregate;
+using Marten.Schema;
 using OpenTelemetry.Trace;
 using Users.Users.RegisteringUser;
 using static Users.Users.UserEvent;
@@ -10,6 +11,8 @@ public class User
 {
     public string FirstName { get; set; } = string.Empty;
     public string LastName { get; set; } = string.Empty;
+
+    [UniqueIndex(IndexType = UniqueIndexType.Computed)]
     public string Email { get; set; } = string.Empty;
     public DateTime DateOfBirth { get; set; } = DateTime.Now;
     public string Password { get; set; } = string.Empty;
