@@ -4,6 +4,7 @@ using Marten;
 using MassTransit;
 using Microsoft.Extensions.DependencyInjection;
 using Flights.Airplanes.AddingAirplane;
+using Flights.Airplanes.RemovingAirplane;
 
 namespace Flights.Airplanes;
 
@@ -15,10 +16,11 @@ public static class Config
     public static void AddCommandHandlers(IBusRegistrationConfigurator services)
     {
         services.AddConsumer<HandleAddAirplane>();
+        services.AddConsumer<HandleRemoveAirplane>();
     }
 
     internal static void ConfigureAirplane(this StoreOptions options)
     {
         options.Projections.Snapshot<Airplane>(SnapshotLifecycle.Inline);
     }
-}   
+}

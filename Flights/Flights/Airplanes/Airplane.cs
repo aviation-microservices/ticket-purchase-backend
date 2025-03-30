@@ -23,9 +23,9 @@ public class Airplane
     public Airplane() { }
 
     public static Airplane Add(
-        Guid userId,
+        Guid airplaneId,
         int numberOfSeats
-    ) => new(userId, numberOfSeats);
+    ) => new(airplaneId, numberOfSeats);
 
     public override void Apply(AirplaneEvent @event)
     {

@@ -17,4 +17,12 @@ public abstract record AirplaneEvent
                 numberOfSeats
             );
     }
+
+    public record AirplaneRemoved(
+        Guid AirplaneId
+    ) : AirplaneEvent
+    {
+        public static AirplaneRemoved Create(Guid airplaneId) =>
+            new(airplaneId);
+    }
 }

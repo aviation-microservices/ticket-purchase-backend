@@ -1,11 +1,8 @@
 using Core.Marten.Commands;
 using Marten;
-using Marten.Events;
 using MassTransit;
 using Microsoft.AspNetCore.Mvc;
 using Flights.Api.Requests;
-using Flights.Airplanes;
-using Flights.Airplanes.AddingAirplane;
 
 namespace Users.Api.Controllers;
 
@@ -21,6 +18,15 @@ public class AirplaneController(ICommandBus commandBus, IQuerySession querySessi
                 Guid.NewGuid(),
                 request.NumberOfSeats
             )
+        );
+        return Ok();
+    }
+
+    [HttpDelete("RemoveAirplane/{airplaneId}")]
+    public async Task<IActionResult> RemoveAirplane(Guid airplaneId)
+    {
+        await commandBus.Publish(
+            Flights.Airplanes.RemovingAirplane.RemoveAirplane.Create(airplaneId)
         );
         return Ok();
     }

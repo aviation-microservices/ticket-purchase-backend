@@ -6,3 +6,7 @@ namespace Flights.Api.Requests;
 public record AddAirplaneRequest(
     int NumberOfSeats
     );
+
+public record RemoveAirplaneRequest(
+    Guid AirplaneId
+);

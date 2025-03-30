@@ -24,7 +24,7 @@ public class HandleAddAirplane(IRepository<Airplane> airplaneRepository)
 {
     public Task Consume(ConsumeContext<AddAirplane> context)
     {
-        Console.WriteLine("test");
+        Console.WriteLine("Adding airplane " + context.Message.AirplaneId);
         return airplaneRepository.Add(
         context.Message.AirplaneId,
         Airplane.Add(
