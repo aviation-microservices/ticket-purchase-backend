@@ -45,7 +45,7 @@ public abstract record UserEvent
     }
 
     public record UserSignedOut(
-        Guid UserId
+           Guid UserId
     ) : UserEvent
     {
         public static UserSignedOut Create(Guid userId) =>

@@ -1,4 +1,5 @@
-﻿using Core.Marten.Repository;
+﻿
+using Core.Marten.Repository;
 using Marten.Events.Projections;
 using Marten;
 using MassTransit;

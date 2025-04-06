@@ -32,4 +32,8 @@ builder
     .WithReference(usersDb)
     .WithReference(rabbitCommand);
 
+builder.AddProject<Projects.Tickets_Api>("tickets-api")
+    .WithReference(ticketsDb)
+    .WithReference(rabbitCommand);
+
 builder.Build().Run();
