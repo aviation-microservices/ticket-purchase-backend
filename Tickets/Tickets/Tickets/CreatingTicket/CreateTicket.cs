@@ -34,7 +34,7 @@ public class HandleCreateTicket(IRepository<Ticket> ticketRepository)
     {
         return ticketRepository.Add(
             context.Message.TicketId,
-            Ticket.Create(
+            Ticket.Register(
                 context.Message.TicketId,
                 context.Message.status,
                 context.Message.FirstName,

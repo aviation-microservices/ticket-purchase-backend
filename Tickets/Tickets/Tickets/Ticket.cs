@@ -30,7 +30,7 @@ public class Ticket
 
     public Ticket() { }
 
-    public static Ticket Create(
+    public static Ticket Register(
         Guid ticketId,
         string status,
         string firstName,
@@ -65,12 +65,14 @@ public class Ticket
         switch (@event)
         {
             case TicketCreated ticketCreated:
+                Id = ticketCreated.TicketId;
                 status = ticketCreated.status;
                 FirstName = ticketCreated.FirstName;
                 LastName = ticketCreated.LastName;
                 seat = ticketCreated.seat;
                 break;
             case TicketValidated ticketValidated:
+                Id = ticketValidated.TicketId;
                 status = ticketValidated.status;
                 FirstName = ticketValidated.FirstName;
                 LastName = ticketValidated.LastName;
