@@ -12,17 +12,12 @@ public record RemoveAirplane(Guid AirplaneId)
 public class HandleRemoveAirplane(IRepository<Airplane> airplaneRepository)
     : ICommandHandler<RemoveAirplane>
 {
-    public async Task Consume(ConsumeContext<RemoveAirplane> context)
+    public Task Consume(ConsumeContext<RemoveAirplane> context)
     {
         Console.WriteLine("Removing airplane " + context.Message.AirplaneId);
-
-        var airplane = await airplaneRepository.Get(context.Message.AirplaneId);
-        if (airplane is null)
-        {
-            Console.WriteLine($"Airplane with ID {context.Message.AirplaneId} not found.");
-            return;
-        }
-
-        await airplaneRepository.Delete(context.Message.AirplaneId, airplane);
+        return airplaneRepository.GetAndUpdate(
+            context.Message.AirplaneId,
+            airplane => airplane.Remove(context.Message.AirplaneId)
+        );
     }
 }

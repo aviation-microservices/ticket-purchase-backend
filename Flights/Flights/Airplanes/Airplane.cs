@@ -27,6 +27,11 @@ public class Airplane
         int numberOfSeats
     ) => new(airplaneId, numberOfSeats);
 
+    public void Remove(Guid userId) =>
+        Enqueue(
+            AirplaneRemoved.Create(userId)
+        );
+
     public override void Apply(AirplaneEvent @event)
     {
         switch (@event)
@@ -34,6 +39,9 @@ public class Airplane
             case AirplaneAdded airplaneAdded:
                 Id = airplaneAdded.AirplaneId;
                 NumberOfSeats = airplaneAdded.NumberOfSeats;
+                break;
+            case AirplaneRemoved:
+                IsDeleted = true;
                 break;
             default:
                 throw new ArgumentOutOfRangeException(nameof(@event));
