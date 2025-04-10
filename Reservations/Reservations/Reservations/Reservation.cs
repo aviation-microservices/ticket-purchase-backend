@@ -37,8 +37,8 @@ namespace Reservations.Reservations
             switch (@event)
             {
                 case ReservationMade reservationMade:
-                    Id = reservationMade.reservationId;
-                    ReservationDate = reservationMade.reservationDate;
+                    Id = reservationMade.ReservationId;
+                    ReservationDate = reservationMade.ReservationDate;
                     /* flight, passengers */
                     break;
                 default:

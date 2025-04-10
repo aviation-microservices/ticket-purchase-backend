@@ -5,8 +5,8 @@ namespace Reservations.Reservations
     public abstract record ReservationEvent
     {
         public record ReservationMade(
-            Guid reservationId,
-            DateTime reservationDate
+            Guid ReservationId,
+            DateTime ReservationDate
             // flight
             // passengers
         ) : ReservationEvent
@@ -23,6 +23,18 @@ namespace Reservations.Reservations
                     // flight
                     // passengers
                     );
+        }
+
+        public record ReservationPaid(
+            Guid ReservationId
+            ) : ReservationEvent
+        {
+            public static ReservationPaid Create(
+                Guid reservationId
+                ) =>
+                new(
+                    reservationId
+                );
         }
     }
 }
