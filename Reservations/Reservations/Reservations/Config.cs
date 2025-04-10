@@ -1,13 +1,10 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Core.Marten.Repository;
 using Marten.Events.Projections;
 using Marten;
 using MassTransit;
 using Microsoft.Extensions.DependencyInjection;
+using Reservations.Reservations.PayingForReservation;
 
 namespace Reservations.Reservations
 {
@@ -15,6 +12,12 @@ namespace Reservations.Reservations
     {
         internal static IServiceCollection AddReservation(this IServiceCollection services) =>
         services.AddRepository<Reservation>();
+
+        public static void AddCommandHandlers(IBusRegistrationConfigurator services)
+        {
+            services.AddConsumer<HandleMakeReservation>();
+            services.AddConsumer<HandlePayForReservation>();
+        }
 
         internal static void ConfigureReservation(this StoreOptions options)
         {

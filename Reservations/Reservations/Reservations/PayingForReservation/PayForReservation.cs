@@ -1,5 +1,6 @@
 ﻿using Core.Marten.Commands;
 using Core.Marten.Repository;
+using MassTransit;
 using System;
 using System.Collections.Generic;
 using System.Linq;
