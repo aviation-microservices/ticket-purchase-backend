@@ -26,14 +26,17 @@ namespace Reservations.Reservations
         }
 
         public record ReservationPaid(
-            Guid ReservationId
+            Guid ReservationId,
+            bool IsPaid
             ) : ReservationEvent
         {
             public static ReservationPaid Create(
-                Guid reservationId
+                Guid reservationId,
+                bool isPaid
                 ) =>
                 new(
-                    reservationId
+                    reservationId,
+                    isPaid
                 );
         }
     }

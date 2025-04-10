@@ -9,6 +9,7 @@ namespace Reservations.Reservations
     public class Reservation : Aggregate<ReservationEvent>
     {
         public DateTime ReservationDate { get; set; } = DateTime.Now;
+        public bool IsPaid { get; set; } = false;
         // flight
         // passengers
 
@@ -34,7 +35,7 @@ namespace Reservations.Reservations
 
         public void Pay(Guid reservationId) =>
         Enqueue(
-            ReservationPaid.Create(reservationId)
+            ReservationPaid.Create(reservationId, true)
         );
 
         public override void Apply(ReservationEvent @event)
@@ -45,6 +46,9 @@ namespace Reservations.Reservations
                     Id = reservationMade.ReservationId;
                     ReservationDate = reservationMade.ReservationDate;
                     /* flight, passengers */
+                    break;
+                case ReservationPaid reservationPaid:
+                    IsPaid = true;
                     break;
                 default:
                     throw new ArgumentOutOfRangeException(nameof(@event));
