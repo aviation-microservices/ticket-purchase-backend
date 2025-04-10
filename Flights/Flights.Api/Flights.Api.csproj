@@ -13,9 +13,9 @@
   </ItemGroup>
   
   <ItemGroup>
-  	<ProjectReference Include="..\Core.Marten\Core.Marten.csproj" />
-  	<ProjectReference Include="..\Flights\Flights\Flights.csproj" />
-  	<ProjectReference Include="..\ticket-purchase-backend.ServiceDefaults\ticket-purchase-backend.ServiceDefaults.csproj" />
+	<ProjectReference Include="..\..\Core.Marten\Core.Marten.csproj" />
+	<ProjectReference Include="..\Flights\Flights.csproj" />
+	<ProjectReference Include="..\..\ticket-purchase-backend.ServiceDefaults\ticket-purchase-backend.ServiceDefaults.csproj" />
   </ItemGroup>
 
 </Project>
