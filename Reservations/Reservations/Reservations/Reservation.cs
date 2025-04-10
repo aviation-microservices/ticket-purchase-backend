@@ -1,0 +1,49 @@
+﻿using Core.Marten.Aggregate;
+using Marten.Schema;
+using OpenTelemetry.Trace;
+using Reservations.Reservations.MakingReservation;
+using static Reservations.Reservations.ReservationEvent;
+
+namespace Reservations.Reservations
+{
+    public class Reservation : Aggregate<ReservationEvent>
+    {
+        public DateTime ReservationDate { get; set; } = DateTime.Now;
+        // flight
+        // passengers
+
+        private Reservation(Guid reservationId, DateTime reservationDate /* flight, passengers */)
+        {
+            Enqueue(
+                ReservationMade.Create(
+                    reservationId,
+                    reservationDate
+                // flight
+                // passengers
+                )
+            );
+        }
+
+        public Reservation() { }
+
+        public static Reservation Make(
+            Guid reservationId,
+            DateTime reservationDate
+            /* flight, passengers */
+            ) => new(reservationId, reservationDate /* flight, passengers */);
+
+        public override void Apply(ReservationEvent @event)
+        {
+            switch (@event)
+            {
+                case ReservationMade reservationMade:
+                    Id = reservationMade.reservationId;
+                    ReservationDate = reservationMade.reservationDate;
+                    /* flight, passengers */
+                    break;
+                default:
+                    throw new ArgumentOutOfRangeException(nameof(@event));
+            }
+        }
+    }
+}
