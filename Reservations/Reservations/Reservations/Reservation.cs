@@ -32,6 +32,11 @@ namespace Reservations.Reservations
             /* flight, passengers */
             ) => new(reservationId, reservationDate /* flight, passengers */);
 
+        public void Pay(Guid reservationId) =>
+        Enqueue(
+            ReservationPaid.Create(reservationId)
+        );
+
         public override void Apply(ReservationEvent @event)
         {
             switch (@event)
