@@ -4,7 +4,7 @@ using MassTransit;
 using Microsoft.AspNetCore.Mvc;
 using Flights.Api.Requests;
 
-namespace Users.Api.Controllers;
+namespace Flights.Api.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
@@ -14,7 +14,7 @@ public class AirplaneController(ICommandBus commandBus, IQuerySession querySessi
     public async Task<IActionResult> AddAirplane(AddAirplaneRequest request)
     {
         await commandBus.Publish(
-            Flights.Airplanes.AddingAirplane.AddAirplane.Create(
+            Airplanes.AddingAirplane.AddAirplane.Create(
                 Guid.NewGuid(),
                 request.NumberOfSeats
             )
@@ -26,7 +26,7 @@ public class AirplaneController(ICommandBus commandBus, IQuerySession querySessi
     public async Task<IActionResult> RemoveAirplane(Guid airplaneId)
     {
         await commandBus.Publish(
-            Flights.Airplanes.RemovingAirplane.RemoveAirplane.Create(airplaneId)
+            Airplanes.RemovingAirplane.RemoveAirplane.Create(airplaneId)
         );
         return Ok();
     }

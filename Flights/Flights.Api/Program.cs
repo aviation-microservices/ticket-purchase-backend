@@ -4,8 +4,6 @@ using Marten;
 using Marten.Exceptions;
 using MassTransit;
 using Flights;
-using Flights.Airplanes;
-using Config = Flights.Airplanes.Config;
 using Microsoft.Extensions.Hosting;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -15,11 +13,12 @@ builder
     .Services
     .AddNpgsqlDataSource(builder.Configuration.GetConnectionString("flights") ?? throw new ArgumentException())
     .AddAirplaneModule()
+    .AddFlightModule()
     .AddControllers()
     .Services
     .AddSwaggerGen();
 
-builder.AddMassTransitRabbitMq<ICommandBus>("rabbit", massTransitConfiguration: Config.AddCommandHandlers);
+builder.AddMassTransitRabbitMq<ICommandBus>("rabbit", massTransitConfiguration: Flights.Config.AddCommandHandlers);
 
 builder.AddMassTransitRabbitMq<IEventBus>("rabbit");
 
