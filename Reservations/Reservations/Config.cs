@@ -20,6 +20,4 @@ namespace Reservations
             .AddPassenger()
             .AddReservation();
     }
-
-
 }
