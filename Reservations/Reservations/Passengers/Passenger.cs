@@ -31,6 +31,11 @@ namespace Reservations.Passengers
             string seat
         ) => new(passengerId, firstName, lastName, dateOfBirth, seat);
 
+        public void Remove(Guid passengerId) =>
+        Enqueue(
+            PassengerRemoved.Create(passengerId)
+        );
+
         public override void Apply(PassengerEvent @event)
         {
             switch (@event)
@@ -41,6 +46,9 @@ namespace Reservations.Passengers
                     LastName = passengerAdded.LastName;
                     DateOfBirth = passengerAdded.DateOfBirth;
                     Seat = passengerAdded.Seat;
+                    break;
+                case PassengerRemoved:
+                    IsDeleted = true;
                     break;
                 default:
                     throw new ArgumentOutOfRangeException(nameof(@event));

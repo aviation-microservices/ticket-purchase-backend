@@ -1,11 +1,10 @@
 ﻿using Marten.Events.Projections;
 using Marten;
 using Microsoft.Extensions.DependencyInjection;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using Core.Marten.Repository;
+using MassTransit;
+using Reservations.Passengers.AddingPassenger;
+using Reservations.Passengers.RemovingPassenger;
 
 namespace Reservations.Passengers
 {
@@ -13,6 +12,12 @@ namespace Reservations.Passengers
     {
         internal static IServiceCollection AddPassenger(this IServiceCollection services) =>
             services.AddRepository<Passenger>();
+
+        public static void AddCommandHandlers(IBusRegistrationConfigurator services)
+        {
+            services.AddConsumer<HandleAddPassenger>();
+            services.AddConsumer<HandleRemovePassenger>();
+        }
 
         internal static void ConfigurePassenger(this StoreOptions options)
         {

@@ -1,8 +1,6 @@
 ﻿using Marten;
-using Marten.Events;
-using MassTransit;
-using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Reservations.Passengers;
 using Reservations.Reservations;
 
 namespace Reservations
@@ -11,11 +9,17 @@ namespace Reservations
     {
         public static IServiceCollection AddReservationModule(this IServiceCollection services) =>
         services
-            .AddMarten(opt => opt.ConfigureReservation())
+            .AddMarten(opt => {
+                opt.ConfigurePassenger();
+                opt.ConfigureReservation();
+            })
             .UseLightweightSessions()
             .UseNpgsqlDataSource()
             .InitializeWith()
             .Services
+            .AddPassenger()
             .AddReservation();
     }
+
+
 }
