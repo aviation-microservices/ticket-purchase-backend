@@ -11,7 +11,7 @@ namespace Users.Api.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
-public class UserController(ICommandBus commandBus, IQuerySession querySession) : ControllerBase
+public class UsersController(ICommandBus commandBus, IQuerySession querySession) : ControllerBase
 {
 
     [HttpGet("{id}")]
@@ -23,7 +23,7 @@ public class UserController(ICommandBus commandBus, IQuerySession querySession) 
     [HttpDelete("{id}")]
     public async Task<IActionResult> RemoveUser(Guid id)
     {
-        await commandBus.Send(
+        await commandBus.Publish(
             Users.RemovingUser.RemoveUser.Create(id)
         );
         return Ok();
