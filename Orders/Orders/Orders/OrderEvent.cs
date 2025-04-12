@@ -2,17 +2,17 @@
 
 public abstract record OrderEvent
 {
-    public record StartedOrder(
+    public record OrderStarted(
         Guid OrderId,
         DateTime OrderStartDate,
-        double Amount,
+        decimal Amount,
         Guid Reservation
         ) : OrderEvent
     {
-        public static StartedOrder Create(
+        public static OrderStarted Create(
             Guid orderId,
             DateTime orderStartDate,
-            double amount,
+            decimal amount,
             Guid reservation) =>
             new(
                 orderId,
@@ -22,23 +22,23 @@ public abstract record OrderEvent
             );
     }
 
-    public record ConfirmedOrder(Guid OrderId) : OrderEvent
+    public record OrderConfirmed(Guid OrderId) : OrderEvent
     {
-        public static ConfirmedOrder Create(Guid orderId) => new(orderId);
+        public static OrderConfirmed Create(Guid orderId) => new(orderId);
     }
 
-    public record ConfirmedPayment(Guid OrderId) : OrderEvent
+    public record OrderPaymentConfirmed(Guid OrderId) : OrderEvent
     {
-        public static ConfirmedPayment Create(Guid orderId) => new(orderId);
+        public static OrderPaymentConfirmed Create(Guid orderId) => new(orderId);
     }
 
-    public record ConfirmedTickets(Guid OrderId, Guid[] TicketsId) : OrderEvent
+    public record OrderTicketsConfirmed(Guid OrderId, Guid[] TicketsId) : OrderEvent
     {
-        public static ConfirmedTickets Create(Guid orderId, Guid[] ticketsId) => new(orderId, ticketsId);
+        public static OrderTicketsConfirmed Create(Guid orderId, Guid[] ticketsId) => new(orderId, ticketsId);
     }
 
-    public record CanceledOrder(Guid OrderId, OrderStatus Status) : OrderEvent
+    public record OrderCanceled(Guid OrderId, OrderStatus Status) : OrderEvent
     {
-        public static CanceledOrder Create(Guid orderId, OrderStatus status) => new(orderId, status);
+        public static OrderCanceled Create(Guid orderId, OrderStatus status) => new(orderId, status);
     }
 }

@@ -17,7 +17,7 @@ public class OrderController(ICommandBus commandBus, IQuerySession querySession)
         return Ok(await querySession.Query<Order>().ToListAsync());
     }
 
-    [HttpDelete("{id}/Cancel")]
+    [HttpGet("{id}/Cancel")]
     public async Task<IActionResult> CancelOrder(Guid id)
     {
         await commandBus.Publish();

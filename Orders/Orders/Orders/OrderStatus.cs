@@ -3,9 +3,9 @@
 public enum OrderStatus
 {
     Started,
-    ConfirmedOrder, 
-    ConfirmedPayment,
-    TicketCreated,
+    OrderConfirmed,
+    PaymentConfirmed,
+    TicketsCreated,
     OrderCancelByUser,
     OrderCancelByPayment,
     OrderCancelByOther,
