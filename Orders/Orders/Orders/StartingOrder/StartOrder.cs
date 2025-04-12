@@ -9,7 +9,7 @@ public record StartOrder(
     DateTime OrderStartDate,
     decimal Amount,
     Guid Reservation
-) : OrderEvent
+    )
 {
     public static StartOrder Create(
         Guid orderId,
