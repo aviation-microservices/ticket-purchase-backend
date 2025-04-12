@@ -26,13 +26,16 @@ namespace Reservations.Api.Controllers
         [HttpPost("Make")]
         public async Task<IActionResult> MakeReservation(MakeReservationRequest request)
         {
+            Guid g = Guid.NewGuid();
             await commandBus.Publish(
                 Reservations.MakingReservation.MakeReservation.Create(
-                    Guid.NewGuid(),
-                    request.ReservationDate
+                    g,
+                    request.ReservationDate,
+                    request.PassengerIds
                 )
             );
-            return Ok();
+            Console.WriteLine($"Making reservation: {g}");
+            return Ok($"Making reservation: {g}");
         }
 
         [HttpPost("{id}/Pay")]
@@ -47,10 +50,13 @@ namespace Reservations.Api.Controllers
                     return NotFound($"Reservation with ID {id} not found");
                 }
 
-                var command = Reservations.PayingForReservation.PayForReservation.Create(reservation.Id);
-                await commandBus.Publish(command);
-
-                return Ok();
+                await commandBus.Publish(
+                    Reservations.PayingForReservation.PayForReservation.Create(
+                        reservation.Id
+                    )
+                );
+                Console.WriteLine($"Paying for reservation: {reservation.Id}");
+                return Ok($"Paying for reservation: {reservation.Id}");
             }
             catch (Exception ex)
             {

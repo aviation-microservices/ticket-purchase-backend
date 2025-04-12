@@ -7,7 +7,7 @@ namespace Reservations
 {
     public static class Config
     {
-        public static IServiceCollection AddReservationModule(this IServiceCollection services) =>
+        public static IServiceCollection AddReservationsModule(this IServiceCollection services) =>
         services
             .AddMarten(opt => {
                 opt.ConfigurePassenger();

@@ -6,23 +6,23 @@ namespace Reservations.Reservations
     {
         public record ReservationMade(
             Guid ReservationId,
-            DateTime ReservationDate
+            DateTime ReservationDate,
             // flight
-            // passengers
+            List<Guid> passengerIds
         ) : ReservationEvent
         {
             public static ReservationMade Create(
                 Guid reservationId,
-                DateTime reservationDate
+                DateTime reservationDate,
                 // flight
-                // passengers
+                List<Guid> passengerIds
                 ) =>
                 new(
                     reservationId,
-                    reservationDate
+                    reservationDate,
                     // flight
-                    // passengers
-                    );
+                    passengerIds
+                );
         }
 
         public record ReservationPaid(

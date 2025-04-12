@@ -1,8 +1,8 @@
 ﻿namespace Reservations.Api.Requests
 {
     public record MakeReservationRequest(
-        DateTime ReservationDate
+        DateTime ReservationDate,
         // context.Message.Flight,
-        // context.Message.Passengers
+        List<Guid> PassengerIds
     );
 }
