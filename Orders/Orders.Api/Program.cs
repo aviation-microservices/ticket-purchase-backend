@@ -12,7 +12,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder
     .AddServiceDefaults()
     .Services
-    .AddNpgsqlDataSource(builder.Configuration.GetConnectionString("users") ?? throw new ArgumentException())
+    .AddNpgsqlDataSource(builder.Configuration.GetConnectionString("orders") ?? throw new ArgumentException())
     .AddOrderModule()
     .AddControllers()
     .Services

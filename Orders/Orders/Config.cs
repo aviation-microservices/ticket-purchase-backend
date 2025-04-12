@@ -6,7 +6,7 @@ namespace Orders;
 
 public static class Config
 {
-    public static IServiceCollection AddUserModule(this IServiceCollection services) =>
+    public static IServiceCollection AddOrderModule(this IServiceCollection services) =>
         services
             .AddMarten(opt => opt.ConfigureOrder())
             .UseLightweightSessions()

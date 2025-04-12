@@ -23,4 +23,3 @@ public class CancelOrderHandler(IRepository<Order> orderRepository)
             order => order.Cancel(context.Message.Status)
         );
 }    
-}
