@@ -20,21 +20,23 @@ public class OrderController(ICommandBus commandBus, IQuerySession querySession)
     [HttpGet("{id}/Cancel")]
     public async Task<IActionResult> CancelOrder(Guid id)
     {
-        await commandBus.Publish();
+        await commandBus.Publish(
+            Orders.CancelingOrder.CancelOrder.Create(
+                Guid.NewGuid(),
+                OrderStatus.OrderCancelByUser
+            )
+        );
         return Ok();
     }
 
     [HttpGet("{id}/ConfirmOrder")]
     public async Task<IActionResult> ConfirmOrder(Guid id)
     {
-        await commandBus.Publish();
-        return Ok();
-    }
-
-    [HttpGet("{id}/ConfirmPayment")]
-    public async Task<IActionResult> ConfirmPaymentOrder(Guid id)
-    {
-        await commandBus.Publish();
+        await commandBus.Publish(
+            Orders.ConfirmingOrder.ConfirmOrder.Create(
+                id
+            )
+        );
         return Ok();
     }
 }
