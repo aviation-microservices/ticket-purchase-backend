@@ -16,18 +16,18 @@ namespace Reservations.Api.Controllers
         [HttpPost("Add")]
         public async Task<IActionResult> AddPassenger(AddPassengerRequest request)
         {
-            Guid g = Guid.NewGuid();
+            Guid id = Guid.NewGuid();
             await commandBus.Publish(
                 Passengers.AddingPassenger.AddPassenger.Create(
-                    g,
+                    id,
                     request.FirstName,
                     request.LastName,
                     request.DateOfBirth,
                     request.Seat
                 )
             );
-            Console.WriteLine($"Adding passenger: {g}");
-            return Ok($"Adding passenger: {g}");
+            Console.WriteLine($"Adding passenger: {id}");
+            return Ok($"Adding passenger: {id}");
         }
 
         [HttpDelete("{id}")]

@@ -26,19 +26,19 @@ namespace Reservations.Api.Controllers
         [HttpPost("Make")]
         public async Task<IActionResult> MakeReservation(MakeReservationRequest request)
         {
-            Guid g = Guid.NewGuid();
+            Guid id = Guid.NewGuid();
             await commandBus.Publish(
                 Reservations.MakingReservation.MakeReservation.Create(
-                    g,
+                    id,
                     request.ReservationDate,
                     request.PassengerIds
                 )
             );
-            Console.WriteLine($"Making reservation: {g}");
-            return Ok($"Making reservation: {g}");
+            Console.WriteLine($"Making reservation: {id}");
+            return Ok($"Making reservation: {id}");
         }
 
-        [HttpPost("{id}/Pay")]
+        [HttpPost("{id}/Finalize")]
         public async Task<IActionResult> PayForReservation(Guid id)
         {
             try
@@ -51,12 +51,12 @@ namespace Reservations.Api.Controllers
                 }
 
                 await commandBus.Publish(
-                    Reservations.PayingForReservation.PayForReservation.Create(
+                    Reservations.FinalizeReservation.FinalizeReservation.Create(
                         reservation.Id
                     )
                 );
-                Console.WriteLine($"Paying for reservation: {reservation.Id}");
-                return Ok($"Paying for reservation: {reservation.Id}");
+                Console.WriteLine($"Finalizing reservation: {reservation.Id}");
+                return Ok($"Finalizing reservation: {reservation.Id}");
             }
             catch (Exception ex)
             {

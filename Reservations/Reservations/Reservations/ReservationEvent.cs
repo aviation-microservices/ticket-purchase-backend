@@ -8,7 +8,7 @@ namespace Reservations.Reservations
             Guid ReservationId,
             DateTime ReservationDate,
             // flight
-            List<Guid> passengerIds
+            List<Guid> PassengerIds
         ) : ReservationEvent
         {
             public static ReservationMade Create(
@@ -25,18 +25,18 @@ namespace Reservations.Reservations
                 );
         }
 
-        public record ReservationPaid(
+        public record ReservationFinalized(
             Guid ReservationId,
-            bool IsPaid
+            bool IsConfirmed
             ) : ReservationEvent
         {
-            public static ReservationPaid Create(
+            public static ReservationFinalized Create(
                 Guid reservationId,
-                bool isPaid
+                bool isConfirmed
                 ) =>
                 new(
                     reservationId,
-                    isPaid
+                    isConfirmed
                 );
         }
     }
