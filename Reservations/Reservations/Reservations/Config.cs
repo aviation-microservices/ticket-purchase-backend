@@ -4,7 +4,7 @@ using Marten.Events.Projections;
 using Marten;
 using MassTransit;
 using Microsoft.Extensions.DependencyInjection;
-using Reservations.Reservations.PayingForReservation;
+using Reservations.Reservations.FinalizingReservation;
 
 namespace Reservations.Reservations
 {

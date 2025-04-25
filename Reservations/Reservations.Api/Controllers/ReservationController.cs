@@ -51,7 +51,7 @@ namespace Reservations.Api.Controllers
                 }
 
                 await commandBus.Publish(
-                    Reservations.FinalizeReservation.FinalizeReservation.Create(
+                    Reservations.FinalizingReservation.FinalizeReservation.Create(
                         reservation.Id
                     )
                 );
