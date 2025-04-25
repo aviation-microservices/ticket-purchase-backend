@@ -13,6 +13,7 @@ public record AddFlight(
     string ArrivalAirport,
     decimal AdultPrice,
     decimal ChildPrice,
+    int AvailableSeats,
     Guid Airplane
 )
 {
@@ -24,6 +25,7 @@ public record AddFlight(
         string arrivalAirport,
         decimal adultPrice,
         decimal childPrice,
+        int availableSeats,
         Guid airplane
         ) => new(
             flightId,
@@ -33,6 +35,7 @@ public record AddFlight(
             arrivalAirport,
             adultPrice,
             childPrice,
+            availableSeats,
             airplane
         );
 }
@@ -53,6 +56,7 @@ public class HandleAddFlight(IRepository<Flight> flightRepository)
                 context.Message.ArrivalAirport,
                 context.Message.AdultPrice,
                 context.Message.ChildPrice,
+                context.Message.AvailableSeats,
                 context.Message.Airplane
             )
         );

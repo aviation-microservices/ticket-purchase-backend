@@ -16,6 +16,7 @@ public class Flight
     public string ArrivalAirport { get; set; } = "";
     public decimal AdultPrice { get; set; } = 0;
     public decimal ChildPrice { get; set; } = 0;
+    public int AvailableSeats { get; set; } = 0;
     public Guid Airplane { get; set; }
 
     private Flight(Guid flightId,
@@ -25,6 +26,7 @@ public class Flight
         string arrivalAirport,
         decimal adultPrice,
         decimal childPrice,
+        int availableSeats,
         Guid airplane) =>
         Enqueue(
             FlightAdded.Create(
@@ -35,6 +37,7 @@ public class Flight
                 arrivalAirport,
                 adultPrice,
                 childPrice,
+                availableSeats,
                 airplane
             )
         );
@@ -49,6 +52,7 @@ public class Flight
         string arrivalAirport,
         decimal adultPrice,
         decimal childPrice,
+        int availableSeats,
         Guid airplane
     ) => new(
         flightId,
@@ -58,6 +62,7 @@ public class Flight
         arrivalAirport,
         adultPrice,
         childPrice,
+        availableSeats,
         airplane);
 
     public void Remove(Guid userId) =>
@@ -77,6 +82,7 @@ public class Flight
                 ArrivalAirport = flightAdded.ArrivalAirport;
                 AdultPrice = flightAdded.AdultPrice;
                 ChildPrice = flightAdded.ChildPrice;
+                AvailableSeats = flightAdded.AvailableSeats;
                 Airplane = flightAdded.Airplane;
                 break;
             case FlightRemoved:

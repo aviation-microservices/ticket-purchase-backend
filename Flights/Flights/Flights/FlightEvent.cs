@@ -12,6 +12,7 @@ public abstract record FlightEvent
         string ArrivalAirport,
         decimal AdultPrice,
         decimal ChildPrice,
+        int AvailableSeats,
         Guid Airplane
     ) : FlightEvent
     {
@@ -23,6 +24,7 @@ public abstract record FlightEvent
             string arrivalAirport,
             decimal adultPrice,
             decimal childPrice,
+            int availableSeats,
             Guid airplane) =>
             new(
                 flightId,
@@ -32,6 +34,7 @@ public abstract record FlightEvent
                 arrivalAirport,
                 adultPrice,
                 childPrice,
+                availableSeats,
                 airplane
             );
     }

@@ -22,6 +22,7 @@ public class FlightController(ICommandBus commandBus, IQuerySession querySession
                 request.ArrivalAirport,
                 request.AdultPrice,
                 request.ChildPrice,
+                request.AvailableSeats,
                 request.Airplane
             )
         );
