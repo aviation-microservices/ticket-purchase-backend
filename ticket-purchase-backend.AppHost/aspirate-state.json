@@ -1,0 +1,39 @@
+{
+  "projectPath": ".",
+  "inputPath": "aspirate-output",
+  "outputPath": "aspirate-output",
+  "containerImageTags": [
+    "latest"
+  ],
+  "containerBuilder": "docker",
+  "outputFormat": "compose",
+  "privateRegistryEmail": "aspir8@aka.ms",
+  "includeDashboard": true,
+  "secrets": {
+    "salt": "MzTONMQDPagdCLB1",
+    "hash": "Bl5Qch/lnKtP\u002BXTq9iUD/6mhV/O1pVWdz8pKC9ywYxI=",
+    "secrets": {
+      "rabbit-password": {
+        "value": "MzTONMQDPagdCLB1CWdkjLtznaCAx4rtfTVfJSILRMngXpNRpLfFqOg4x5gWjcmbSe8="
+      },
+      "postgres-password": {
+        "value": "MzTONMQDPagdCLB1SvBVPvKUG8x5j6/frvxkpzM2fvTjZtVGmZCU2uAeoacvg8Cdb\u002BQ="
+      },
+      "rabbit": {},
+      "postgres": {
+        "POSTGRES_PASSWORD": "MzTONMQDPagdCLB1SvBVPvKUG8x5j6/frvxkpzM2fvTjZtVGmZCU2uAeoacvg8Cdb\u002BQ="
+      },
+      "users": {},
+      "orders": {},
+      "reservations": {},
+      "flights": {},
+      "tickets": {},
+      "users-api": {
+        "ConnectionStrings__users": "MzTONMQDPagdCLB1sH5Zt1aOdQKD6gB1QUC4A0s8deWNTIlvhZaWielkwbIUs5jkCuXR14uvKnke\u002BfqbpLTSOe23pR84A3\u002ByvayKM50LG5\u002BpjkrctEal\u002B3FHIW5yic7kWnPwEMHXi7XCF5QLP/mk11TowUM=",
+        "ConnectionStrings__rabbit": "MzTONMQDPagdCLB1s4Yn0cUBCmochFD/Gd3YeWI\u002Bd\u002BGKE8l7hJSXmKB\u002ByZ8\u002Bl8ekc4OlzZquKF016N2S07OECuuxtRgiTBXm\u002BOjP"
+      },
+      "postgres-pgweb": {}
+    }
+  },
+  "processAllComponents": true
+}

@@ -1,0 +1,70 @@
+using Core.Marten.Commands;
+using Marten;
+using Marten.Events;
+using MassTransit;
+using Microsoft.AspNetCore.Mvc;
+using Users.Api.Requests;
+using Users.Users;
+using Users.Users.RemovingUser;
+
+namespace Users.Api.Controllers;
+
+[ApiController]
+[Route("api/[controller]")]
+public class UserController(ICommandBus commandBus, IQuerySession querySession) : ControllerBase
+{
+
+    [HttpGet("{id}")]
+    public async Task<IActionResult> GetUser(Guid id)
+    {
+        return Ok(await querySession.LoadAsync<User>(id));
+    }
+
+    [HttpDelete("{id}")]
+    public async Task<IActionResult> RemoveUser(Guid id)
+    {
+        await commandBus.Send(
+            Users.RemovingUser.RemoveUser.Create(id)
+        );
+        return Ok();
+    }
+    
+    [HttpGet("{id}/Logout")]
+    public async Task<IActionResult> SignOutUser(Guid id)
+    {
+        await commandBus.Publish(
+            Users.SigningOutUser.SignOutUser.Create(id)
+        );
+        return Ok();
+    }
+
+
+    [HttpPost("Register")]
+    public async Task<IActionResult> RegisterUser(RegisterUserRequest request)
+    {
+        await commandBus.Publish(
+            Users.RegisteringUser.RegisterUser.Create(
+                Guid.NewGuid(),
+                request.FirstName,
+                request.LastName,
+                request.Email,
+                request.DateOfBirth,
+                request.Password
+            )
+        );
+        return Ok();
+    }
+    
+    [HttpPost("SignIn")]
+    public async Task<IActionResult> SignInUser(SignInUserRequest request)
+    {
+        await commandBus.Publish(
+            Users.SigningInUser.SignInUser.Create(
+                querySession.Query<User>().First(u => u.Email == request.Email).Id, 
+                request.Email,  
+                request.Password
+            )
+        );
+        return Ok();
+    }
+}
