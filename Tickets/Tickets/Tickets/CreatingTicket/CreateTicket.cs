@@ -1,6 +1,7 @@
 ﻿using Core.Marten.Commands;
 using Core.Marten.Repository;
 using MassTransit;
+using Tickets.Flights;
 
 namespace Tickets.Tickets.CreatingTicket;
 
@@ -9,7 +10,8 @@ public record CreateTicket(
     string status,
     string FirstName,
     string LastName,
-    int seat
+    int seat,
+    Guid flightId
 )
 {
     public static CreateTicket Create(
@@ -17,13 +19,15 @@ public record CreateTicket(
         string status,
         string firstName,
         string lastName,
-        int seat) =>
+        int seat,
+        Guid flightId) =>
         new(
             ticketId,
             status,
             firstName,
             lastName,
-            seat
+            seat,
+            flightId
         );
 }
 
@@ -39,7 +43,8 @@ public class HandleCreateTicket(IRepository<Ticket> ticketRepository)
                 context.Message.status,
                 context.Message.FirstName,
                 context.Message.LastName,
-                context.Message.seat
+                context.Message.seat,
+                context.Message.flightId
             )
         );
     }

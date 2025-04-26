@@ -1,4 +1,6 @@
-﻿namespace Tickets.Tickets;
+﻿using Tickets.Flights;
+
+namespace Tickets.Tickets;
 
 public abstract record TicketEvent
 {
@@ -7,7 +9,8 @@ public abstract record TicketEvent
         string status,
         string FirstName,
         string LastName,
-        int seat
+        int seat,
+        Guid flightId
     ) :TicketEvent
     {
         public static TicketCreated Create(
@@ -15,13 +18,15 @@ public abstract record TicketEvent
             string status,
             string firstName,
             string lastName,
-            int seat) =>
+            int seat,
+            Guid flightId) =>
             new(
                 ticketId,
                 status,
                 firstName,
                 lastName,
-                seat
+                seat,
+                flightId
             );
     }
 
@@ -30,7 +35,8 @@ public abstract record TicketEvent
         string status,
         string FirstName,
         string LastName,
-        int seat
+        int seat,
+        Guid flightId
     ) : TicketEvent
     {
         public static TicketValidated Create(
@@ -38,13 +44,15 @@ public abstract record TicketEvent
             string status,
             string firstName,
             string lastName,
-            int seat) =>
+            int seat, 
+            Guid flightId) =>
             new(
                 ticketId,
                 status,
                 firstName,
                 lastName,
-                seat
+                seat,
+                flightId
             );
     }
 

@@ -5,5 +5,6 @@ public record ValidateTicketRequest(
     string Status,
     string FirstName,
     string LastName,
-    int Seat
+    int Seat,
+    Guid FlightId
 );

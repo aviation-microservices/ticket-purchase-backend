@@ -36,7 +36,8 @@ public class TicketController(ICommandBus commandBus, IQuerySession querySession
                 request.Status,
                 request.FirstName,
                 request.LastName,
-                request.Seat
+                request.Seat,
+                request.FlightId
             )
         );
         return Ok();
@@ -51,7 +52,8 @@ public class TicketController(ICommandBus commandBus, IQuerySession querySession
                 request.Status,
                 request.FirstName,
                 request.LastName,
-                request.Seat
+                request.Seat,
+                request.FlightId
             )
         );
         return Ok();

@@ -5,5 +5,6 @@ public record CreateTicketRequest(
     string Status,
     string FirstName,
     string LastName,
-    int Seat
+    int Seat,
+    Guid FlightId
 );

@@ -2,6 +2,7 @@
 using OpenTelemetry.Trace;
 using Tickets.Tickets.CreatingTicket;
 using static Tickets.Tickets.TicketEvent;
+using Tickets.Flights;
 
 namespace Tickets.Tickets;
 
@@ -12,19 +13,22 @@ public class Ticket
     public string LastName { get; set; } = string.Empty;
     public string status { get; set; } = string.Empty;
     public int seat { get; set; } = 0;
+    public Guid flightId;
     private Ticket(
         Guid ticketId,
         string status,
         string firstName,
         string lastName,
-        int seat) =>
+        int seat,
+        Guid flightId) =>
         Enqueue(
             TicketCreated.Create(
                 ticketId,
                 status,
                 firstName,
                 lastName,
-                seat
+                seat,
+                flightId
             )
         );
 
@@ -35,15 +39,17 @@ public class Ticket
         string status,
         string firstName,
         string lastName,
-        int seat
-    ) => new(ticketId, status, firstName, lastName, seat);
+        int seat,
+        Guid flightId
+    ) => new(ticketId, status, firstName, lastName, seat,flightId);
 
     public void Validate(
         Guid ticketId,
         string status,
         string firstName,
         string lastName,
-        int seat
+        int seat,
+        Guid flightId
     ) =>
         Enqueue(
             TicketValidated.Create(
@@ -51,7 +57,8 @@ public class Ticket
                 status,
                 firstName,
                 lastName,
-                seat
+                seat,
+                flightId
             )
         );
 
