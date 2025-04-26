@@ -13,6 +13,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\Core.Marten\Core.Marten.csproj" />
+    <ProjectReference Include="..\..\Orders\Orders\Orders.csproj" />
   </ItemGroup>
 
   <ItemGroup>

@@ -35,7 +35,6 @@ public class HandleRegisterUser(IRepository<User> userRepository)
 {
     public Task Consume(ConsumeContext<RegisterUser> context)
     {
-        Console.WriteLine("test");
         return userRepository.Add(
             context.Message.UserId,
             User.Register(

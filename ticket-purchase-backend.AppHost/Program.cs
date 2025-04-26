@@ -8,13 +8,13 @@ var rabbit = builder
     .WithEndpoint(name: "management", scheme: "http", targetPort: 15672);
 
 var postgres = builder
-    .AddPostgres("postgres")
+    .AddPostgres("postgres")  
     .WithEnvironment("POSTGRES_MULTIPLE_DATABASES", "users,orders,reservations,flights,tickets")
-    .WithBindMount(
-        "./Postgres/Init",
-        "/docker-entrypoint-initdb.d")
-    .WithPgAdmin()
+    .WithInitBindMount("./Postgres/Init")
+    //.WithPgAdmin()
     .WithPgWeb(x => x.WithExternalHttpEndpoints().PublishAsContainer());
+
+
 
 var usersDb = postgres.AddDatabase("users");
 var ordersDb = postgres.AddDatabase("orders");
@@ -25,7 +25,14 @@ var ticketsDb = postgres.AddDatabase("tickets");
 builder
     .AddProject<Projects.Users_Api>("users-api") 
     .WithReference(usersDb)
-    .WithReference(rabbit);
+    .WithReference(rabbit)
+    .WithReplicas(2);
+
+builder
+    .AddProject<Projects.Orders_Api>("orders-api")
+    .WithReference(ordersDb)
+    .WithReference(rabbit)
+    .WithReplicas(2);
 
 builder.AddProject<Projects.Reservations_Api>("reservations-api")
     .WithReference(reservationsDb)
