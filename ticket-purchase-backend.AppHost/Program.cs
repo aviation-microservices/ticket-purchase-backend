@@ -36,4 +36,8 @@ builder
     .WithReference(flightsDb)
     .WithReference(rabbit);
 
+builder.AddProject<Projects.Tickets_Api>("tickets-api")
+    .WithReference(ticketsDb)
+    .WithReference(rabbitCommand);
+
 builder.Build().Run();
