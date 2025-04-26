@@ -27,4 +27,9 @@ builder
     .WithReference(usersDb)
     .WithReference(rabbit);
 
+builder
+    .AddProject<Projects.Flights_Api>("flights-api")
+    .WithReference(flightsDb)
+    .WithReference(rabbit);
+
 builder.Build().Run();
