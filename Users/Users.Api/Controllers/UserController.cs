@@ -17,13 +17,13 @@ public class UserController(ICommandBus commandBus, IQuerySession querySession) 
     [HttpGet("{id}")]
     public async Task<IActionResult> GetUser(Guid id)
     {
-        return Ok(querySession.LoadAsync<User>(id));
+        return Ok(await querySession.LoadAsync<User>(id));
     }
 
     [HttpDelete("{id}")]
     public async Task<IActionResult> RemoveUser(Guid id)
     {
-        await commandBus.Publish(
+        await commandBus.Send(
             Users.RemovingUser.RemoveUser.Create(id)
         );
         return Ok();

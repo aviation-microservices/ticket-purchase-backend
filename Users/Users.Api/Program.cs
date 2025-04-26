@@ -1,4 +1,5 @@
 using Core.Marten.Commands;
+using Core.Marten.Events;
 using Marten;
 using Marten.Exceptions;
 using MassTransit;
@@ -9,23 +10,23 @@ using Config = Users.Users.Config;
 var builder = WebApplication.CreateBuilder(args);
 
 builder
+    .AddServiceDefaults()
     .Services
     .AddNpgsqlDataSource(builder.Configuration.GetConnectionString("users") ?? throw new ArgumentException())
     .AddUserModule()
     .AddControllers()
-    .Services.AddSwaggerGen();
+    .Services
+    .AddSwaggerGen();
 
-builder
-    .AddServiceDefaults()
-    .AddMassTransitRabbitMq<ICommandBus>("rabbitCommand", massTransitConfiguration: Config.AddCommandHandlers);
+builder.AddMassTransitRabbitMq<ICommandBus>("rabbit", massTransitConfiguration: Config.AddCommandHandlers);
+
+builder.AddMassTransitRabbitMq<IEventBus>("rabbit");
 
 var app = builder
     .Build()
     .MapDefaultEndpoints();
 
-//var store = app.Services.GetRequiredService<IDocumentStore>();
-
-app.UseHttpsRedirection();
+//app.UseHttpsRedirection();
 
 app.UseAuthorization();
 
