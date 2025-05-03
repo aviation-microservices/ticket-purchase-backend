@@ -80,8 +80,6 @@ public class User
             case UserRemoved:
                 IsDeleted = true;
                 break;
-            default:
-                throw new ArgumentOutOfRangeException(nameof(@event));
         }
     }
 }   

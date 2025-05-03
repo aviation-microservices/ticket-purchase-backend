@@ -2,9 +2,9 @@
 using Microsoft.AspNetCore.Mvc;
 using Core.Marten.Commands;
 using Marten;
-using Reservations.Passengers.AddingPassenger;
 using Reservations.Api.Requests;
 using MassTransit;
+using Reservations.Reservations;
 
 namespace Reservations.Api.Controllers
 {
@@ -18,8 +18,9 @@ namespace Reservations.Api.Controllers
         {
             Guid id = Guid.NewGuid();
             await commandBus.Publish(
-                Passengers.AddingPassenger.AddPassenger.Create(
+                Reservations.AddingPassenger.AddPassenger.Create(
                     id,
+                    request.ReservationId,
                     request.FirstName,
                     request.LastName,
                     request.DateOfBirth,
@@ -30,11 +31,11 @@ namespace Reservations.Api.Controllers
             return Ok($"Adding passenger: {id}");
         }
 
-        [HttpDelete("{id}")]
-        public async Task<IActionResult> RemovePassenger(Guid id)
+        [HttpDelete("{reservationId:guid},{id:guid}")]
+        public async Task<IActionResult> RemovePassenger(Guid id, Guid reservationId)
         {
             await commandBus.Send(
-                Passengers.RemovingPassenger.RemovePassenger.Create(id)
+                Reservations.RemovingPassenger.RemovePassenger.Create(id,reservationId)
             );
             Console.WriteLine($"Removing passenger: {id}");
             return Ok($"Removing passenger: {id}");

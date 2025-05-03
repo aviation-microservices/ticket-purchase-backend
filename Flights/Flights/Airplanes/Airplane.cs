@@ -43,8 +43,6 @@ public class Airplane
             case AirplaneRemoved:
                 IsDeleted = true;
                 break;
-            default:
-                throw new ArgumentOutOfRangeException(nameof(@event));
         }
     }
 }

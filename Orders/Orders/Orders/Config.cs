@@ -3,17 +3,22 @@ using Marten.Events.Projections;
 using Marten;
 using MassTransit;
 using Microsoft.Extensions.DependencyInjection;
+using Orders.Orders.ActualOrderShortInfo;
 using Orders.Orders.CancelingOrder;
 using Orders.Orders.ConfirmingOrder;
 using Orders.Orders.ConfirmingPayment;
 using Orders.Orders.StartingOrder;
+using Core.Marten.Rabbit;
+using Orders.Orders.CompleteOrder;
 
 namespace Orders.Orders;
 
 public static class Config
 {
     internal static IServiceCollection AddOrder(this IServiceCollection services) =>
-        services.AddRepository<Order>();
+        services
+            .AddRepository<Order>()
+            .AddTransient<ITransformIntoRabbitEvent<Order, ActualOrderShortInfo.ActualOrderShortInfo>, ActualOrderShortInfoTransformer>();
 
     public static void AddCommandHandlers(IBusRegistrationConfigurator services)
     {
@@ -22,7 +27,13 @@ public static class Config
         services.AddConsumer<ConfirmPaymentHandler>();
         services.AddConsumer<ConfirmOrderHandler>();
         services.AddConsumer<CancelOrderHandler>();
+        services.AddConsumer<CompleteOrderHandler>();
     }
+
+    public static void AddSaga(IBusRegistrationConfigurator services) =>
+        services
+            .AddSagaStateMachine<OrderSaga, OrderSagaSate>()
+            .InMemoryRepository();
 
     internal static void ConfigureOrder(this StoreOptions options)
     {

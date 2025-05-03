@@ -88,8 +88,6 @@ public class Flight
             case FlightRemoved:
                 IsDeleted = true;
                 break;
-            default:
-                throw new ArgumentOutOfRangeException(nameof(@event));
         }
     }
 }

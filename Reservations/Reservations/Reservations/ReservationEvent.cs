@@ -7,21 +7,21 @@ namespace Reservations.Reservations
         public record ReservationMade(
             Guid ReservationId,
             DateTime ReservationDate,
-            // flight
-            List<Guid> PassengerIds
+            Guid UserId,
+            Guid FlightId
         ) : ReservationEvent
         {
             public static ReservationMade Create(
                 Guid reservationId,
                 DateTime reservationDate,
-                // flight
-                List<Guid> passengerIds
+                Guid userId,
+                Guid flightId
                 ) =>
                 new(
                     reservationId,
                     reservationDate,
-                    // flight
-                    passengerIds
+                    userId,
+                    flightId
                 );
         }
 
@@ -38,6 +38,41 @@ namespace Reservations.Reservations
                     reservationId,
                     isConfirmed
                 );
+        }
+
+        public record PassengerAdded(
+            Guid PassengerId,
+            Guid ReservationId,
+            string FirstName,
+            string LastName,
+            DateTime DateOfBirth,
+            string Seat
+        ) : ReservationEvent
+        {
+            public static PassengerAdded Create(
+                Guid passengerId,
+                Guid reservationId,
+                string firstName,
+                string lastName,
+                DateTime dateOfBirth,
+                string seat) =>
+                new(
+                    passengerId,
+                    reservationId,
+                    firstName,
+                    lastName,
+                    dateOfBirth,
+                    seat
+                );
+        }
+
+        public record PassengerRemoved(
+            Guid PassengerId,
+            Guid ReservationId
+        ) : ReservationEvent
+        {
+            public static PassengerRemoved Create(Guid passengerId, Guid reservationId) =>
+                new(passengerId, reservationId);
         }
     }
 }

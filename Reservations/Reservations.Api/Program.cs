@@ -6,7 +6,6 @@ using MassTransit;
 using Reservations;
 using Reservations.Reservations;
 using ResConfig = Reservations.Reservations.Config;
-using PassConfig = Reservations.Passengers.Config;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -21,9 +20,10 @@ builder
 
 builder.AddMassTransitRabbitMq<ICommandBus>(
     "rabbit",
-    massTransitConfiguration: config => {
-        ResConfig.AddCommandHandlers(config);
-        PassConfig.AddCommandHandlers(config);
+    massTransitConfiguration: x =>
+    {
+        ResConfig.AddCommandHandlers(x);
+        ResConfig.AddSaga(x);
     }
 );
 

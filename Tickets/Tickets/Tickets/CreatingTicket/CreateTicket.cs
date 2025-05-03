@@ -1,7 +1,6 @@
 ﻿using Core.Marten.Commands;
 using Core.Marten.Repository;
 using MassTransit;
-using Tickets.Flights;
 
 namespace Tickets.Tickets.CreatingTicket;
 

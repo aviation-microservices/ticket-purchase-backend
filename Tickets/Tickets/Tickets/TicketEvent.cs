@@ -1,5 +1,4 @@
-﻿using Tickets.Flights;
-
+﻿
 namespace Tickets.Tickets;
 
 public abstract record TicketEvent

@@ -18,9 +18,10 @@ builder
     .Services
     .AddSwaggerGen();
 
+
 builder.AddMassTransitRabbitMq<ICommandBus>("rabbit", massTransitConfiguration: Config.AddCommandHandlers);
 
-builder.AddMassTransitRabbitMq<IEventBus>("rabbit");
+builder.AddMassTransitRabbitMq<IEventBus>("rabbit", massTransitConfiguration: Config.AddEventHandlers);
 
 var app = builder
     .Build()

@@ -1,5 +1,7 @@
-﻿using Marten;
+﻿using Core.Marten.Rabbit;
+using Marten;
 using Marten.Events;
+using Marten.Events.Daemon.Resiliency;
 using MassTransit;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -12,9 +14,9 @@ public static class Config
     public static IServiceCollection AddUserModule(this IServiceCollection services) =>
         services
             .AddMarten(opt => opt.ConfigureUser())
+            .AddAsyncDaemon(DaemonMode.HotCold)
             .UseLightweightSessions()
             .UseNpgsqlDataSource()
-            .InitializeWith()
             .Services
             .AddUser();
 }

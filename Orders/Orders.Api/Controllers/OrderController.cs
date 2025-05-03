@@ -39,4 +39,15 @@ public class OrderController(ICommandBus commandBus, IQuerySession querySession)
         );
         return Ok();
     }
+
+    [HttpGet("{id}/CompleteOrder")]
+    public async Task<IActionResult> CompleteOrder(Guid id)
+    {
+        await commandBus.Publish(
+            Orders.ConfirmingOrder.ConfirmOrder.Create(
+                id
+            )
+        );
+        return Ok();
+    }
 }

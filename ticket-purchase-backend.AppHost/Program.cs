@@ -36,15 +36,18 @@ builder
 
 builder.AddProject<Projects.Reservations_Api>("reservations-api")
     .WithReference(reservationsDb)
-    .WithReference(rabbit);
+    .WithReference(rabbit)
+    .WithReplicas(2);
 
 builder
     .AddProject<Projects.Flights_Api>("flights-api")
     .WithReference(flightsDb)
-    .WithReference(rabbit);
+    .WithReference(rabbit)
+    .WithReplicas(2);
 
 builder.AddProject<Projects.Tickets_Api>("tickets-api")
     .WithReference(ticketsDb)
-    .WithReference(rabbitCommand);
+    .WithReference(rabbit)
+    .WithReplicas(2);
 
 builder.Build().Run();

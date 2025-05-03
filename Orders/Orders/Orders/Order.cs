@@ -6,14 +6,16 @@ namespace Orders.Orders;
 public class Order : Aggregate<OrderEvent>
 {
     public DateTime OrderStartDate { get; set; } = DateTime.Now;
+    public Guid UserId { get; set; } = Guid.Empty;
     public decimal Amount { get; set; } = decimal.Zero;
     public Guid Reservation { get; set; }
     public OrderStatus Status { get; set; } = OrderStatus.Started;
 
-    private Order(Guid orderId, DateTime orderStartDate, decimal amount, Guid reservation) =>
+    private Order(Guid orderId, Guid userId, DateTime orderStartDate, decimal amount, Guid reservation) =>
         Enqueue(
             OrderStarted.Create(
                 orderId,
+                userId,
                 orderStartDate,
                 amount,
                 reservation
@@ -24,10 +26,11 @@ public class Order : Aggregate<OrderEvent>
 
     public static Order Start(
         Guid orderId,
+        Guid userId,
         DateTime orderStartDate,
         decimal amount,
         Guid reservation
-    ) => new(orderId, orderStartDate, amount, reservation);
+    ) => new(orderId, userId, orderStartDate, amount, reservation);
 
     public void Confirm() =>
         Enqueue(
@@ -46,6 +49,11 @@ public class Order : Aggregate<OrderEvent>
             OrderCanceled.Create(Id, status)
         );
 
+    public void Complete() =>
+        Enqueue(
+            OrderCompleted.Create(Id)
+        );
+
 
     public override void Apply(OrderEvent @event)
     {
@@ -53,6 +61,7 @@ public class Order : Aggregate<OrderEvent>
         {
             case OrderStarted orderStarted:
                 Id = orderStarted.OrderId;
+                UserId = orderStarted.UserId;
                 OrderStartDate = orderStarted.OrderStartDate;
                 Amount = orderStarted.Amount;
                 Reservation = orderStarted.Reservation;
@@ -70,8 +79,6 @@ public class Order : Aggregate<OrderEvent>
             case OrderCanceled orderCanceled:
                 Status = orderCanceled.Status;
                 break;
-            default:
-                throw new ArgumentOutOfRangeException(nameof(@event));
         }
     }
 }

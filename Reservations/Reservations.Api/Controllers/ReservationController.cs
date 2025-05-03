@@ -31,15 +31,15 @@ namespace Reservations.Api.Controllers
                 Reservations.MakingReservation.MakeReservation.Create(
                     id,
                     request.ReservationDate,
-                    request.PassengerIds
+                    request.UserId,
+                    request.FlightId
                 )
             );
-            Console.WriteLine($"Making reservation: {id}");
             return Ok($"Making reservation: {id}");
         }
 
         [HttpPost("{id}/Finalize")]
-        public async Task<IActionResult> PayForReservation(Guid id)
+        public async Task<IActionResult> FinalizeReservation(Guid id)
         {
             try
             {

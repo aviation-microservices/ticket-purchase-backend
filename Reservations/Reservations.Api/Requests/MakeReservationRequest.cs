@@ -2,7 +2,7 @@
 {
     public record MakeReservationRequest(
         DateTime ReservationDate,
-        // context.Message.Flight,
-        List<Guid> PassengerIds
+        Guid UserId,
+        Guid FlightId
     );
 }

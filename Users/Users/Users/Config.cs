@@ -8,13 +8,16 @@ using Users.Users.RegisteringUser;
 using Users.Users.RemovingUser;
 using Users.Users.SigningInUser;
 using Users.Users.SigningOutUser;
+using Core.Marten.Rabbit;
+using Users.Users.GetShortUserInfo;
 
 namespace Users.Users;
 
 public static class Config
 {
     internal static IServiceCollection AddUser(this IServiceCollection services) =>
-        services.AddRepository<User>();
+        services
+            .AddRepository<User>();
 
     public static void AddCommandHandlers(IBusRegistrationConfigurator services)
     {
@@ -24,8 +27,14 @@ public static class Config
         services.AddConsumer<HandleRemoveUser>();
     }
 
+    public static void AddEventHandlers(IBusRegistrationConfigurator services)
+    {
+        services.AddConsumer<ShortUserInfoHandler>();
+    }
+
     internal static void ConfigureUser(this StoreOptions options)
     {
         options.Projections.Snapshot<User>(SnapshotLifecycle.Inline);
+        options.Projections.Add<ShortUserInfoProjection>(ProjectionLifecycle.Inline);
     }
 }   

@@ -14,9 +14,11 @@
   <ItemGroup>
     <ProjectReference Include="..\..\Core.Marten\Core.Marten.csproj" />
     <ProjectReference Include="..\..\Orders\Orders\Orders.csproj" />
+    <ProjectReference Include="..\..\Reservations\Reservations\Reservations.csproj" />
   </ItemGroup>
 
   <ItemGroup>
+    <Folder Include="Users\GetShortUserInfo\" />
     <Folder Include="Users\RemovingUser\" />
     <Folder Include="Users\RegisteringUser\" />
   </ItemGroup>

@@ -4,6 +4,7 @@ public abstract record OrderEvent
 {
     public record OrderStarted(
         Guid OrderId,
+        Guid UserId,
         DateTime OrderStartDate,
         decimal Amount,
         Guid Reservation
@@ -11,11 +12,13 @@ public abstract record OrderEvent
     {
         public static OrderStarted Create(
             Guid orderId,
+            Guid userId,
             DateTime orderStartDate,
             decimal amount,
             Guid reservation) =>
             new(
                 orderId,
+                userId,
                 orderStartDate,
                 amount,
                 reservation
@@ -40,5 +43,10 @@ public abstract record OrderEvent
     public record OrderCanceled(Guid OrderId, OrderStatus Status) : OrderEvent
     {
         public static OrderCanceled Create(Guid orderId, OrderStatus status) => new(orderId, status);
+    }
+
+    public record OrderCompleted(Guid OrderId) : OrderEvent
+    {
+        public static OrderCompleted Create(Guid orderId) => new(orderId);
     }
 }

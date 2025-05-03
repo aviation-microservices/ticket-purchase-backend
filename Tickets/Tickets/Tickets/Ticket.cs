@@ -2,7 +2,6 @@
 using OpenTelemetry.Trace;
 using Tickets.Tickets.CreatingTicket;
 using static Tickets.Tickets.TicketEvent;
-using Tickets.Flights;
 
 namespace Tickets.Tickets;
 
@@ -88,8 +87,6 @@ public class Ticket
             case TicketCancelled:
                 status = "Cancelled";
                 break;
-            default:
-                throw new ArgumentOutOfRangeException(nameof(@event), @event, null);
         }
     }
 }

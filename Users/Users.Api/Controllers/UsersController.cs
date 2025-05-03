@@ -5,6 +5,7 @@ using MassTransit;
 using Microsoft.AspNetCore.Mvc;
 using Users.Api.Requests;
 using Users.Users;
+using Users.Users.GetShortUserInfo;
 using Users.Users.RemovingUser;
 
 namespace Users.Api.Controllers;
@@ -18,6 +19,12 @@ public class UsersController(ICommandBus commandBus, IQuerySession querySession)
     public async Task<IActionResult> GetUser(Guid id)
     {
         return Ok(await querySession.LoadAsync<User>(id));
+    }
+
+    [HttpGet("{id}/ShortUserInfo")]
+    public async Task<IActionResult> GetShortUserInfo(Guid id)
+    {
+        return Ok(await querySession.LoadAsync<ShortUserInfo>(id));
     }
 
     [HttpDelete("{id}")]

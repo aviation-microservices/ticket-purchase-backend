@@ -9,20 +9,21 @@ namespace Reservations.Reservations.MakingReservation
     public record MakeReservation(
         Guid ReservationId,
         DateTime ReservationDate,
-        // flight
-        List<Guid> PassengerIds
+        Guid UserId,
+        Guid FlightId
         )
     {
         public static MakeReservation Create(
-            Guid ReservationId,
-            DateTime ReservationDate,
-            // flight
-            List<Guid> PassengerIds
+            Guid reservationId,
+            DateTime reservationDate,
+            Guid userId,
+            Guid flightId
             ) =>
             new(
-                ReservationId,
-                ReservationDate,
-                PassengerIds
+                reservationId,
+                reservationDate,
+                userId,
+                flightId
             );
     }
 }
@@ -36,8 +37,8 @@ public class HandleMakeReservation(IRepository<Reservation> reservationRepositor
             Reservation.Make(
                 context.Message.ReservationId,
                 context.Message.ReservationDate,
-                // context.Message.Flight,
-                context.Message.PassengerIds
+                context.Message.UserId,
+                context.Message.FlightId
             )
         );
 

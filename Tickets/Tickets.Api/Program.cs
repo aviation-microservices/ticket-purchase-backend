@@ -1,4 +1,5 @@
 using Core.Marten.Commands;
+using Core.Marten.Events;
 using Marten;
 using Marten.Exceptions;
 using MassTransit;
@@ -17,7 +18,9 @@ builder
 
 builder
     .AddServiceDefaults()
-    .AddMassTransitRabbitMq<ICommandBus>("rabbitCommand", massTransitConfiguration: Config.AddCommandHandlers);
+    .AddMassTransitRabbitMq<ICommandBus>("rabbit", massTransitConfiguration: Config.AddCommandHandlers);
+
+builder.AddMassTransitRabbitMq<IEventBus>("rabbit");
 
 var app = builder
     .Build()

@@ -14,4 +14,8 @@
     <ProjectReference Include="..\..\Core.Marten\Core.Marten.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Reservations\ReservationShortInfo\" />
+  </ItemGroup>
+
 </Project>
