@@ -10,7 +10,7 @@ public record AddFlightRequest(
     string ArrivalAirport,
     decimal AdultPrice,
     decimal ChildPrice,
-    int AvailableSeats,
+    int Passengers,
     Guid Airplane
     );
 

@@ -7,18 +7,24 @@ public class Order : Aggregate<OrderEvent>
 {
     public DateTime OrderStartDate { get; set; } = DateTime.Now;
     public Guid UserId { get; set; } = Guid.Empty;
+    public Guid FlightId { get; set; } = Guid.Empty;
     public decimal Amount { get; set; } = decimal.Zero;
     public Guid Reservation { get; set; }
     public OrderStatus Status { get; set; } = OrderStatus.Started;
+    public List<string> PassengersInfo { get; set; }
+    public Guid[] TicketsId { get; set; }
 
-    private Order(Guid orderId, Guid userId, DateTime orderStartDate, decimal amount, Guid reservation) =>
+    private Order(Guid orderId, Guid userId, Guid flightId, DateTime orderStartDate, decimal amount,
+        Guid reservation, List<string> passengersInfo) =>
         Enqueue(
             OrderStarted.Create(
                 orderId,
                 userId,
+                flightId,
                 orderStartDate,
                 amount,
-                reservation
+                reservation,
+                passengersInfo
             )
         );
 
@@ -27,10 +33,12 @@ public class Order : Aggregate<OrderEvent>
     public static Order Start(
         Guid orderId,
         Guid userId,
+        Guid flightId,
         DateTime orderStartDate,
         decimal amount,
-        Guid reservation
-    ) => new(orderId, userId, orderStartDate, amount, reservation);
+        Guid reservation,
+        List<string> passengersInfo
+    ) => new(orderId, userId, flightId, orderStartDate, amount, reservation, passengersInfo);
 
     public void Confirm() =>
         Enqueue(
@@ -66,6 +74,8 @@ public class Order : Aggregate<OrderEvent>
                 Amount = orderStarted.Amount;
                 Reservation = orderStarted.Reservation;
                 Status = OrderStatus.Started;
+                FlightId = orderStarted.FlightId;
+                PassengersInfo = orderStarted.PassengersInfo;
                 break;
             case OrderConfirmed:
                 Status = OrderStatus.OrderConfirmed;
@@ -73,8 +83,9 @@ public class Order : Aggregate<OrderEvent>
             case OrderPaymentConfirmed:
                 Status = OrderStatus.PaymentConfirmed;
                 break;
-            case OrderTicketsConfirmed:
+            case OrderTicketsConfirmed orderTicketsConfirmed:
                 Status = OrderStatus.TicketsCreated;
+                TicketsId = orderTicketsConfirmed.TicketsId;
                 break;
             case OrderCanceled orderCanceled:
                 Status = orderCanceled.Status;

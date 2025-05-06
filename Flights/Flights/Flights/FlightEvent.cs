@@ -12,7 +12,7 @@ public abstract record FlightEvent
         string ArrivalAirport,
         decimal AdultPrice,
         decimal ChildPrice,
-        int AvailableSeats,
+        int Passengers,
         Guid Airplane
     ) : FlightEvent
     {
@@ -24,7 +24,7 @@ public abstract record FlightEvent
             string arrivalAirport,
             decimal adultPrice,
             decimal childPrice,
-            int availableSeats,
+            int passengers,
             Guid airplane) =>
             new(
                 flightId,
@@ -34,7 +34,7 @@ public abstract record FlightEvent
                 arrivalAirport,
                 adultPrice,
                 childPrice,
-                availableSeats,
+                passengers,
                 airplane
             );
     }
@@ -44,6 +44,22 @@ public abstract record FlightEvent
     ) : FlightEvent
     {
         public static FlightRemoved Create(Guid flightId) =>
+            new(flightId);
+    }
+
+    public record ReservedSeat(
+        Guid FlightId
+    ) : FlightEvent
+    {
+        public static ReservedSeat Create(Guid flightId) =>
+            new(flightId);
+    }
+
+    public record UnreservedSeat(
+        Guid FlightId
+    ) : FlightEvent
+    {
+        public static UnreservedSeat Create(Guid flightId) =>
             new(flightId);
     }
 }

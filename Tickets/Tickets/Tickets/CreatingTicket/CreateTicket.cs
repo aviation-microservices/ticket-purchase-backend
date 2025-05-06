@@ -6,27 +6,27 @@ namespace Tickets.Tickets.CreatingTicket;
 
 public record CreateTicket(
     Guid TicketId,
-    string status,
     string FirstName,
     string LastName,
-    int seat,
-    Guid flightId
+    int Seat,
+    Guid FlightId,
+    Guid OrderId
 )
 {
     public static CreateTicket Create(
         Guid ticketId,
-        string status,
         string firstName,
         string lastName,
         int seat,
-        Guid flightId) =>
+        Guid flightId,
+        Guid orderId) =>
         new(
             ticketId,
-            status,
             firstName,
             lastName,
             seat,
-            flightId
+            flightId,
+            orderId
         );
 }
 
@@ -39,11 +39,11 @@ public class HandleCreateTicket(IRepository<Ticket> ticketRepository)
             context.Message.TicketId,
             Ticket.Register(
                 context.Message.TicketId,
-                context.Message.status,
                 context.Message.FirstName,
                 context.Message.LastName,
-                context.Message.seat,
-                context.Message.flightId
+                context.Message.Seat,
+                context.Message.FlightId,
+                context.Message.OrderId
             )
         );
     }

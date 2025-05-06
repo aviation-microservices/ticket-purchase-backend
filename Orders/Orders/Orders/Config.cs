@@ -9,7 +9,8 @@ using Orders.Orders.ConfirmingOrder;
 using Orders.Orders.ConfirmingPayment;
 using Orders.Orders.StartingOrder;
 using Core.Marten.Rabbit;
-using Orders.Orders.CompleteOrder;
+using Orders.Orders.CompletingOrder;
+using Orders.Orders.ConfirmingTickets;
 
 namespace Orders.Orders;
 
@@ -18,6 +19,7 @@ public static class Config
     internal static IServiceCollection AddOrder(this IServiceCollection services) =>
         services
             .AddRepository<Order>()
+            .AddSingleton(x => x.GetRequiredService<IQuerySession>())
             .AddTransient<ITransformIntoRabbitEvent<Order, ActualOrderShortInfo.ActualOrderShortInfo>, ActualOrderShortInfoTransformer>();
 
     public static void AddCommandHandlers(IBusRegistrationConfigurator services)
@@ -26,6 +28,7 @@ public static class Config
         services.AddConsumer<ConfirmOrderHandler>();
         services.AddConsumer<ConfirmPaymentHandler>();
         services.AddConsumer<ConfirmOrderHandler>();
+        services.AddConsumer<ConfirmTicketsHandler>();
         services.AddConsumer<CancelOrderHandler>();
         services.AddConsumer<CompleteOrderHandler>();
     }

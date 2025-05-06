@@ -5,28 +5,13 @@ using MassTransit;
 namespace Tickets.Tickets.ValidatingTicket;
 
 public record ValidateTicket(
-    Guid TicketId,
-    string status,
-    string FirstName,
-    string LastName,
-    int seat,
-    Guid flightId
+    Guid TicketId
 )
 {
     public static ValidateTicket Create(
-        Guid ticketId,
-        string status,
-        string firstName,
-        string lastName,
-        int seat,
-        Guid flightId) =>
+        Guid ticketId) =>
         new(
-            ticketId,
-            status,
-            firstName,
-            lastName,
-            seat,
-            flightId
+            ticketId
         );
 }
 
@@ -37,12 +22,7 @@ public class HandleValidateTicket(IRepository<Ticket> ticketRepository)
         ticketRepository.GetAndUpdate(
             context.Message.TicketId,
             ticket => ticket.Validate(
-                context.Message.TicketId,
-                context.Message.status,
-                context.Message.FirstName,
-                context.Message.LastName,
-                context.Message.seat,
-                context.Message.flightId
+                context.Message.TicketId
             )
         );
 }

@@ -15,7 +15,7 @@ namespace Reservations.Reservations
         public bool IsConfirmed { get; set; } = false;
         public Guid UserId { get; set; } = Guid.Empty;
         public Guid FlightId { get; set; } = Guid.Empty;
-        public List<Passenger> PassengerIds { get; set; } = new();
+        public List<Passenger> Passengers { get; set; } = new();
 
         private Reservation(
             Guid reservationId,
@@ -84,7 +84,7 @@ namespace Reservations.Reservations
                     UserId = reservationMade.UserId;
                     break;
                 case PassengerAdded passengerAdded:
-                    PassengerIds.Add(
+                    Passengers.Add(
                         Passenger.Add(
                             passengerAdded.PassengerId,
                             passengerAdded.FirstName,
@@ -95,8 +95,8 @@ namespace Reservations.Reservations
                     );
                     break;
                 case PassengerRemoved passengerRemoved:
-                    PassengerIds.Remove(
-                        PassengerIds.First(x => x.Id == passengerRemoved.PassengerId)
+                    Passengers.Remove(
+                        Passengers.First(x => x.Id == passengerRemoved.PassengerId)
                         );
                     break;
                 case ReservationFinalized:

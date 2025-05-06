@@ -26,28 +26,28 @@ builder
     .AddProject<Projects.Users_Api>("users-api") 
     .WithReference(usersDb)
     .WithReference(rabbit)
-    .WithReplicas(2);
+    .WithReplicas(1);
 
 builder
     .AddProject<Projects.Orders_Api>("orders-api")
     .WithReference(ordersDb)
     .WithReference(rabbit)
-    .WithReplicas(2);
+    .WithReplicas(1);
 
 builder.AddProject<Projects.Reservations_Api>("reservations-api")
     .WithReference(reservationsDb)
     .WithReference(rabbit)
-    .WithReplicas(2);
+    .WithReplicas(1);
 
 builder
     .AddProject<Projects.Flights_Api>("flights-api")
     .WithReference(flightsDb)
     .WithReference(rabbit)
-    .WithReplicas(2);
+    .WithReplicas(1);
 
 builder.AddProject<Projects.Tickets_Api>("tickets-api")
     .WithReference(ticketsDb)
     .WithReference(rabbit)
-    .WithReplicas(2);
+    .WithReplicas(1);
 
 builder.Build().Run();

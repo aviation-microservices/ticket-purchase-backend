@@ -1,4 +1,5 @@
-﻿using Marten;
+﻿using Core.Marten.Rabbit;
+using Marten;
 using Marten.Events;
 using MassTransit;
 using Microsoft.Extensions.Configuration;
@@ -15,6 +16,7 @@ public static class Config
     {
         Airplanes.Config.AddCommandHandlers(cfg);
         Flights.Config.AddCommandHandlers(cfg);
+        Flights.Config.AddQueryHandlers(cfg);
     }
 
     public static IServiceCollection AddAirplaneModule(this IServiceCollection services) =>

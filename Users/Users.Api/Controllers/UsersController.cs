@@ -7,6 +7,7 @@ using Users.Api.Requests;
 using Users.Users;
 using Users.Users.GetShortUserInfo;
 using Users.Users.RemovingUser;
+using Users.Users.SigningInUser;
 
 namespace Users.Api.Controllers;
 
@@ -65,13 +66,13 @@ public class UsersController(ICommandBus commandBus, IQuerySession querySession)
     [HttpPost("SignIn")]
     public async Task<IActionResult> SignInUser(SignInUserRequest request)
     {
-        await commandBus.Publish(
+         var response = await commandBus.Request<SignInUser, SignInUserResponse>(
             Users.SigningInUser.SignInUser.Create(
                 querySession.Query<User>().First(u => u.Email == request.Email).Id, 
                 request.Email,  
                 request.Password
             )
         );
-        return Ok();
+        return Ok(response.Message);
     }
 }

@@ -8,6 +8,8 @@ using Reservations.Reservations.FinalizingReservation;
 using Core.Marten.Rabbit;
 using Reservations.Reservations.AddingPassenger;
 using Reservations.Reservations.RemovingPassenger;
+using Microsoft.Extensions.DependencyInjection.Extensions;
+using Reservations.Reservations.MakingReservation;
 
 namespace Reservations.Reservations
 {
@@ -16,6 +18,7 @@ namespace Reservations.Reservations
         internal static IServiceCollection AddReservation(this IServiceCollection services) =>
         services
             .AddRepository<Reservation>()
+            .AddSingleton(provider => provider.GetRequiredService<IQuerySession>())
             .AddTransient<ITransformIntoRabbitEvent<Reservation, ReservationShortInfo.ReservationShortInfo>, ReservationShortInfo.ReservationShortInfoTransformer>();
 
 

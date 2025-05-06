@@ -15,7 +15,7 @@ public static class Config
     public static IServiceCollection AddUserModule(this IServiceCollection services) =>
         services
             .AddMarten(opt => opt.ConfigureTicket())
-            .AddSubscriptionWithServices<RabbitSubscription<Ticket, CreatedTicket>>(
+            .AddSubscriptionWithServices<RabbitSubscription<Ticket,CreatedTicket>>(
                 ServiceLifetime.Singleton,
                 o => o.FilterIncomingEventsOnStreamType(typeof(Ticket))
             )

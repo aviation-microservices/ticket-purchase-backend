@@ -45,7 +45,7 @@ public class User
         Enqueue(
             UserSignedIn.Create(
                 userId,
-                email == Email && password == Password
+                email.Equals(Email) && password.Equals(Password)
             )
         );
 

@@ -1,9 +1,8 @@
 ﻿using Core.Marten.Commands;
 using Core.Marten.Repository;
 using MassTransit;
-using Orders.Orders.CancelingOrder;
 
-namespace Orders.Orders.CompleteOrder;
+namespace Orders.Orders.CompletingOrder;
 
 public record CompleteOrder(Guid OrderId)
 {

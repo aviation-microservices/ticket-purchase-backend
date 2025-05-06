@@ -12,7 +12,7 @@ public class ReservationShortInfoTransformer : ITransformIntoRabbitEvent<Reserva
             ReservationId: projection.Id,
             UserId: projection.UserId,
             Date: projection.ReservationDate,
-            PassengersCount: projection.PassengerIds.Count
+            PassengersCount: projection.Passengers.Count
         );
 
 }

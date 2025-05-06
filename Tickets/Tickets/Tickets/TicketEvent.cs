@@ -5,53 +5,35 @@ public abstract record TicketEvent
 {
     public record TicketCreated(
         Guid TicketId,
-        string status,
         string FirstName,
         string LastName,
-        int seat,
-        Guid flightId
+        int Seat,
+        Guid FlightId,
+        Guid OrderId
     ) :TicketEvent
     {
         public static TicketCreated Create(
             Guid ticketId,
-            string status,
             string firstName,
             string lastName,
             int seat,
-            Guid flightId) =>
+            Guid flightId,
+            Guid orderId) =>
             new(
                 ticketId,
-                status,
                 firstName,
                 lastName,
                 seat,
-                flightId
+                flightId,
+                orderId
             );
     }
 
-    public record TicketValidated(
-        Guid TicketId,
-        string status,
-        string FirstName,
-        string LastName,
-        int seat,
-        Guid flightId
-    ) : TicketEvent
+    public record TicketValidated(Guid TicketId) : TicketEvent
     {
-        public static TicketValidated Create(
-            Guid ticketId,
-            string status,
-            string firstName,
-            string lastName,
-            int seat, 
-            Guid flightId) =>
+        public static TicketValidated Create(Guid ticketId) =>
             new(
-                ticketId,
-                status,
-                firstName,
-                lastName,
-                seat,
-                flightId
+                ticketId
             );
     }
 

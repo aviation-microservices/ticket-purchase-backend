@@ -6,6 +6,7 @@ using MassTransit;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Users.Users;
+using Users.Users.SigningInUser;
 
 namespace Users;
 

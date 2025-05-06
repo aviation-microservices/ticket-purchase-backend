@@ -16,7 +16,7 @@ public class Flight
     public string ArrivalAirport { get; set; } = "";
     public decimal AdultPrice { get; set; } = 0;
     public decimal ChildPrice { get; set; } = 0;
-    public int AvailableSeats { get; set; } = 0;
+    public int Passengers { get; set; } = 0;
     public Guid Airplane { get; set; }
 
     private Flight(Guid flightId,
@@ -26,7 +26,7 @@ public class Flight
         string arrivalAirport,
         decimal adultPrice,
         decimal childPrice,
-        int availableSeats,
+        int passengers,
         Guid airplane) =>
         Enqueue(
             FlightAdded.Create(
@@ -37,7 +37,7 @@ public class Flight
                 arrivalAirport,
                 adultPrice,
                 childPrice,
-                availableSeats,
+                passengers,
                 airplane
             )
         );
@@ -52,7 +52,7 @@ public class Flight
         string arrivalAirport,
         decimal adultPrice,
         decimal childPrice,
-        int availableSeats,
+        int passengers,
         Guid airplane
     ) => new(
         flightId,
@@ -62,12 +62,22 @@ public class Flight
         arrivalAirport,
         adultPrice,
         childPrice,
-        availableSeats,
+        passengers,
         airplane);
 
-    public void Remove(Guid userId) =>
+    public void Remove(Guid flightId) =>
         Enqueue(
-            FlightRemoved.Create(userId)
+            FlightRemoved.Create(flightId)
+        );
+
+    public void ReserveSeat(Guid flightId) =>
+        Enqueue(
+            ReservedSeat.Create(flightId)
+        );
+
+    public void UnreserveSeat(Guid flightId) =>
+        Enqueue(
+            UnreservedSeat.Create(flightId)
         );
 
     public override void Apply(FlightEvent @event)
@@ -82,11 +92,17 @@ public class Flight
                 ArrivalAirport = flightAdded.ArrivalAirport;
                 AdultPrice = flightAdded.AdultPrice;
                 ChildPrice = flightAdded.ChildPrice;
-                AvailableSeats = flightAdded.AvailableSeats;
+                Passengers = flightAdded.Passengers;
                 Airplane = flightAdded.Airplane;
                 break;
             case FlightRemoved:
                 IsDeleted = true;
+                break;
+            case ReservedSeat:
+                Passengers++;
+                break;
+            case UnreservedSeat:
+                Passengers--;
                 break;
         }
     }

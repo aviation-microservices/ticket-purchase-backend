@@ -10,24 +10,25 @@ public class Ticket
 {
     public string FirstName { get; set; } = string.Empty;
     public string LastName { get; set; } = string.Empty;
-    public string status { get; set; } = string.Empty;
-    public int seat { get; set; } = 0;
-    public Guid flightId;
+    public int Seat { get; set; } = 0;
+    public string Status { get; set; } = string.Empty;
+    public Guid FlightId { get; set; }
+    public Guid OrderId { get; set; }
     private Ticket(
         Guid ticketId,
-        string status,
         string firstName,
         string lastName,
         int seat,
-        Guid flightId) =>
+        Guid flightId,
+        Guid orderId) =>
         Enqueue(
             TicketCreated.Create(
                 ticketId,
-                status,
                 firstName,
                 lastName,
                 seat,
-                flightId
+                flightId,
+                orderId
             )
         );
 
@@ -35,29 +36,19 @@ public class Ticket
 
     public static Ticket Register(
         Guid ticketId,
-        string status,
         string firstName,
         string lastName,
         int seat,
-        Guid flightId
-    ) => new(ticketId, status, firstName, lastName, seat,flightId);
+        Guid flightId,
+        Guid orderId
+    ) => new(ticketId, firstName, lastName, seat, flightId, orderId);
 
     public void Validate(
-        Guid ticketId,
-        string status,
-        string firstName,
-        string lastName,
-        int seat,
-        Guid flightId
+        Guid ticketId
     ) =>
         Enqueue(
             TicketValidated.Create(
-                ticketId,
-                status,
-                firstName,
-                lastName,
-                seat,
-                flightId
+                ticketId
             )
         );
 
@@ -72,20 +63,18 @@ public class Ticket
         {
             case TicketCreated ticketCreated:
                 Id = ticketCreated.TicketId;
-                status = ticketCreated.status;
+                Status = "Created";
                 FirstName = ticketCreated.FirstName;
                 LastName = ticketCreated.LastName;
-                seat = ticketCreated.seat;
+                Seat = ticketCreated.Seat;
+                FlightId = ticketCreated.FlightId;
+                OrderId = ticketCreated.OrderId;
                 break;
             case TicketValidated ticketValidated:
-                Id = ticketValidated.TicketId;
-                status = ticketValidated.status;
-                FirstName = ticketValidated.FirstName;
-                LastName = ticketValidated.LastName;
-                seat = ticketValidated.seat;
+                Status = "Validated";
                 break;
             case TicketCancelled:
-                status = "Cancelled";
+                Status = "Cancelled";
                 break;
         }
     }

@@ -7,6 +7,12 @@
 	</PropertyGroup>
 
 	<ItemGroup>
+	  <Compile Remove="Users\**" />
+	  <EmbeddedResource Remove="Users\**" />
+	  <None Remove="Users\**" />
+	</ItemGroup>
+
+	<ItemGroup>
 		<PackageReference Include="Marten" Version="7.39.1" />
 		<PackageReference Include="MassTransit" Version="8.4.0" />
 	</ItemGroup>
@@ -16,8 +22,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<Folder Include="Users\RemovingUser\" />
-		<Folder Include="Users\RegisteringUser\" />
+	  <Folder Include="Flights\UnreservingSeat\" />
 	</ItemGroup>
 
 </Project>

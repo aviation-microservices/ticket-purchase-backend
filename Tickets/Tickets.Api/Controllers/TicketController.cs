@@ -13,47 +13,24 @@ namespace Tickets.Api.Controllers;
 [Route("api/[controller]")]
 public class TicketController(ICommandBus commandBus, IQuerySession querySession) : ControllerBase
 {
+    [HttpGet]
+    public async Task<IActionResult> GetReservations()
+    {   
+        return Ok(await querySession.Query<Ticket>().ToListAsync());
+    }
+
     [HttpGet("{id}")]
     public async Task<IActionResult> GetTicket(Guid id)
     {
         return Ok(await querySession.LoadAsync<Ticket>(id));
     }
-    [HttpDelete("{id}")]
-    public async Task<IActionResult> CancelTicket(Guid id)
-    {
-        await commandBus.Publish(
-            Tickets.CancellingTicket.CancelTicket.Create(id)
-        );
-        return Ok();
-    }
 
-    [HttpPost("Create")]
-    public async Task<IActionResult> CreateTicket(CreateTicketRequest request)
-    {
-        await commandBus.Publish(
-            Tickets.CreatingTicket.CreateTicket.Create(
-                Guid.NewGuid(),
-                request.Status,
-                request.FirstName,
-                request.LastName,
-                request.Seat,
-                request.FlightId
-            )
-        );
-        return Ok();
-    }
-
-    [HttpPost("Validate")]
-    public async Task<IActionResult> ValidateTicket(ValidateTicketRequest request)
+    [HttpGet("Validate/{id}")]
+    public async Task<IActionResult> ValidateTicket(Guid ticketId)
     {
         await commandBus.Publish(
             Tickets.ValidatingTicket.ValidateTicket.Create(
-                querySession.Query<Ticket>().First(t => (t.FirstName == request.FirstName && t.LastName == request.LastName)).Id,
-                request.Status,
-                request.FirstName,
-                request.LastName,
-                request.Seat,
-                request.FlightId
+                ticketId
             )
         );
         return Ok();

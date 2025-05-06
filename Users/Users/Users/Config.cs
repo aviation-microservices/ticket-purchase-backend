@@ -9,6 +9,7 @@ using Users.Users.RemovingUser;
 using Users.Users.SigningInUser;
 using Users.Users.SigningOutUser;
 using Core.Marten.Rabbit;
+using JasperFx.CodeGeneration.Frames;
 using Users.Users.GetShortUserInfo;
 
 namespace Users.Users;
