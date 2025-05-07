@@ -8,8 +8,8 @@ using Reservations.Reservations;
 
 namespace Reservations.Api.Controllers
 {
-    [Route("api/[controller]")]
     [ApiController]
+    [Route("api/[controller]")]
     public class PassengerController(ICommandBus commandBus, IQuerySession querySession) : ControllerBase
     {
 
@@ -28,17 +28,17 @@ namespace Reservations.Api.Controllers
                 )
             );
             Console.WriteLine($"Adding passenger: {id}");
-            return Ok($"Adding passenger: {id}");
+            return Ok(id);
         }
 
-        [HttpDelete("{reservationId:guid},{id:guid}")]
+        [HttpDelete("{reservationId},{id}")]
         public async Task<IActionResult> RemovePassenger(Guid id, Guid reservationId)
         {
             await commandBus.Send(
                 Reservations.RemovingPassenger.RemovePassenger.Create(id,reservationId)
             );
             Console.WriteLine($"Removing passenger: {id}");
-            return Ok($"Removing passenger: {id}");
+            return Ok(id);
         }
     }
 }

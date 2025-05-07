@@ -10,8 +10,8 @@ using Reservations.Reservations.FinalizingReservation;
 
 namespace Reservations.Api.Controllers
 {
-    [Route("api/[controller]")]
     [ApiController]
+    [Route("api/[controller]")]
     public class ReservationController(ICommandBus commandBus, IQuerySession querySession) : ControllerBase
     {
         [HttpGet("{id}")]
@@ -25,10 +25,10 @@ namespace Reservations.Api.Controllers
         {
             return Ok(await querySession.Query<Reservation>().ToListAsync());
         }
-
+            
         [HttpPost("Make")]
         public async Task<IActionResult> MakeReservation(MakeReservationRequest request)
-        {
+            {
             Guid id = Guid.NewGuid();
             await commandBus.Publish(
                 Reservations.MakingReservation.MakeReservation.Create(

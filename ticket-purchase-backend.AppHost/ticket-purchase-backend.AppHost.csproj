@@ -19,8 +19,8 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Orders\Orders.Api\Orders.Api.csproj" />
+    <ProjectReference Include="..\Reservations\Reservations2.Api\Reservations2.Api.csproj" />
     <ProjectReference Include="..\Tickets\Tickets.Api\Tickets.Api.csproj" />
-    <ProjectReference Include="..\Reservations\Reservations.Api\Reservations.Api.csproj" />
     <ProjectReference Include="..\Flights\Flights.Api\Flights.Api.csproj" />
     <ProjectReference Include="..\Users\Users.Api\Users.Api.csproj" />
   </ItemGroup>

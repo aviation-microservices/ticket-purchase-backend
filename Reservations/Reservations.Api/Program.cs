@@ -30,14 +30,15 @@ builder.AddMassTransitRabbitMq<ICommandBus>(
 builder.AddMassTransitRabbitMq<IEventBus>("rabbit");
 
 var app = builder
-    .Build()
-    .MapDefaultEndpoints();
+    .Build();
 
 //app.UseHttpsRedirection();
 
 app.UseAuthorization();
 
 app.MapControllers();
+
+app.MapDefaultEndpoints();
 
 if (app.Environment.IsDevelopment())
 {

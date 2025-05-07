@@ -13,13 +13,14 @@ public class AirplaneController(ICommandBus commandBus, IQuerySession querySessi
     [HttpPost("AddAirplane")]
     public async Task<IActionResult> AddAirplane(AddAirplaneRequest request)
     {
+        var id = Guid.NewGuid();
         await commandBus.Publish(
             Airplanes.AddingAirplane.AddAirplane.Create(
-                Guid.NewGuid(),
+                id,
                 request.NumberOfSeats
             )
         );
-        return Ok();
+        return Ok(id);
     }
 
     [HttpDelete("RemoveAirplane/{airplaneId}")]

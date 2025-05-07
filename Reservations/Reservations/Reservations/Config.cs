@@ -18,7 +18,6 @@ namespace Reservations.Reservations
         internal static IServiceCollection AddReservation(this IServiceCollection services) =>
         services
             .AddRepository<Reservation>()
-            .AddSingleton(provider => provider.GetRequiredService<IQuerySession>())
             .AddTransient<ITransformIntoRabbitEvent<Reservation, ReservationShortInfo.ReservationShortInfo>, ReservationShortInfo.ReservationShortInfoTransformer>();
 
 

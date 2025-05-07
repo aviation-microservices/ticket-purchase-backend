@@ -10,7 +10,7 @@ using Users.Users.RemovingUser;
 using Users.Users.SigningInUser;
 
 namespace Users.Api.Controllers;
-
+    
 [ApiController]
 [Route("api/[controller]")]
 public class UsersController(ICommandBus commandBus, IQuerySession querySession) : ControllerBase

@@ -16,6 +16,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Folder Include="Flights\" />
     <Folder Include="Reservations\ReservationShortInfo\" />
   </ItemGroup>
 

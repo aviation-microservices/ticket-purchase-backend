@@ -22,6 +22,11 @@ var reservationsDb = postgres.AddDatabase("reservations");
 var flightsDb = postgres.AddDatabase("flights");
 var ticketsDb = postgres.AddDatabase("tickets");
 
+builder.AddProject<Projects.Reservations2_Api>("reservations2-api")
+    .WithReference(reservationsDb)
+    .WithReference(rabbit)
+    .WithReplicas(1);
+
 builder
     .AddProject<Projects.Users_Api>("users-api") 
     .WithReference(usersDb)
@@ -31,11 +36,6 @@ builder
 builder
     .AddProject<Projects.Orders_Api>("orders-api")
     .WithReference(ordersDb)
-    .WithReference(rabbit)
-    .WithReplicas(1);
-
-builder.AddProject<Projects.Reservations_Api>("reservations-api")
-    .WithReference(reservationsDb)
     .WithReference(rabbit)
     .WithReplicas(1);
 
@@ -49,5 +49,4 @@ builder.AddProject<Projects.Tickets_Api>("tickets-api")
     .WithReference(ticketsDb)
     .WithReference(rabbit)
     .WithReplicas(1);
-
 builder.Build().Run();

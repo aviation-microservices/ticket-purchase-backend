@@ -30,6 +30,8 @@ public class HandleSignInUser(IRepository<User> userRepository, IQuerySession qu
 {
     public async Task Consume(ConsumeContext<SignInUser> context)
     {
+        var oldVersion = userRepository.Find(context.Message.UserId, default).Result?.Version;
+
         var version = await userRepository.GetAndUpdate(
             context.Message.UserId,
             user => user.SignIn(
@@ -38,8 +40,7 @@ public class HandleSignInUser(IRepository<User> userRepository, IQuerySession qu
                 context.Message.Password
             )
         );
-        var user = userRepository.Find(context.Message.UserId,default).Result;
-        if (user != null && user.Version != version)
+        if (oldVersion != null && oldVersion != version)
         {
             await context.RespondAsync(new SignInUserResponse(context.Message.UserId));
         }

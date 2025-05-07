@@ -26,7 +26,6 @@ namespace Reservations
             .AddAsyncDaemon(DaemonMode.HotCold)
             .UseLightweightSessions()
             .UseNpgsqlDataSource()
-            .InitializeWith()
             .Services
             .AddReservation();
     }
