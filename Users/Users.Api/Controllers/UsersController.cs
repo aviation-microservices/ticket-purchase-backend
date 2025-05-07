@@ -66,13 +66,21 @@ public class UsersController(ICommandBus commandBus, IQuerySession querySession)
     [HttpPost("SignIn")]
     public async Task<IActionResult> SignInUser(SignInUserRequest request)
     {
-         var response = await commandBus.Request<SignInUser, SignInUserResponse>(
-            Users.SigningInUser.SignInUser.Create(
-                querySession.Query<User>().First(u => u.Email == request.Email).Id, 
-                request.Email,  
-                request.Password
-            )
-        );
-        return Ok(response.Message);
+        try
+        {
+            var response = await commandBus.Request<SignInUser, SignInUserResponse>(
+                Users.SigningInUser.SignInUser.Create(
+                    querySession.Query<User>().First(u => u.Email == request.Email).Id,
+                    request.Email,
+                    request.Password
+                )
+            );
+            return Ok(response.Message);
+
+        }
+        catch
+        {
+            return Unauthorized();
+        }
     }
 }

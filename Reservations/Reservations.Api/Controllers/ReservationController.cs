@@ -1,9 +1,12 @@
 ﻿using Core.Marten.Commands;
 using Marten;
+using MassTransit;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Orders.Orders;
 using Reservations.Api.Requests;
 using Reservations.Reservations;
+using Reservations.Reservations.FinalizingReservation;
 
 namespace Reservations.Api.Controllers
 {
@@ -35,7 +38,7 @@ namespace Reservations.Api.Controllers
                     request.FlightId
                 )
             );
-            return Ok($"Making reservation: {id}");
+            return Ok(id);
         }
 
         [HttpPost("{id}/Finalize")]
@@ -47,16 +50,16 @@ namespace Reservations.Api.Controllers
 
                 if (reservation == null)
                 {
-                    return NotFound($"Reservation with ID {id} not found");
+                    return NotFound(id);
                 }
 
-                await commandBus.Publish(
+                var result = await commandBus.Request<FinalizeReservation, StartOrder>(
                     Reservations.FinalizingReservation.FinalizeReservation.Create(
                         reservation.Id
                     )
                 );
                 Console.WriteLine($"Finalizing reservation: {reservation.Id}");
-                return Ok($"Finalizing reservation: {reservation.Id}");
+                return Ok(new { reservationId = reservation.Id, orderId = result.Message.OrderId });
             }
             catch (Exception ex)
             {

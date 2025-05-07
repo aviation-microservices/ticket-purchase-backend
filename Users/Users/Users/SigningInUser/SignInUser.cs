@@ -28,9 +28,9 @@ public record SignInUserResponse(Guid UserId) : IRabbitEvent;
 public class HandleSignInUser(IRepository<User> userRepository, IQuerySession querySession)
     : ICommandHandler<SignInUser>
 {
-    public Task Consume(ConsumeContext<SignInUser> context)
+    public async Task Consume(ConsumeContext<SignInUser> context)
     {
-        userRepository.GetAndUpdate(
+        var version = await userRepository.GetAndUpdate(
             context.Message.UserId,
             user => user.SignIn(
                 context.Message.UserId,
@@ -38,8 +38,10 @@ public class HandleSignInUser(IRepository<User> userRepository, IQuerySession qu
                 context.Message.Password
             )
         );
-
-        context.Respond(new SignInUserResponse(context.Message.UserId));
-        return Task.CompletedTask;
+        var user = userRepository.Find(context.Message.UserId,default).Result;
+        if (user != null && user.Version != version)
+        {
+            await context.RespondAsync(new SignInUserResponse(context.Message.UserId));
+        }
     }
 }

@@ -56,6 +56,8 @@ public class ReservationSaga :
         Event(() => PassengerAdded, x => x.CorrelateById(context => context.Message.ReservationId));
         Event(() => PassengerRemoved, x => x.CorrelateById(context => context.Message.ReservationId));
         Event(() => ReservationFinalized, x => x.CorrelateById(context => context.Message.ReservationId));
+        Event(() => OrderConfirmed, x => x.CorrelateById(context => context.Message.ReservationId));
+        Event(() => CanceledOrder, x => x.CorrelateById(context => context.Message.ReservationId));
 
 
         DuringAny(

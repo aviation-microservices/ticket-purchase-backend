@@ -16,10 +16,12 @@ namespace Reservations.Reservations.FinalizingReservation
 
     public class HandlePayForReservation(IRepository<Reservation> reservationRepository) : ICommandHandler<FinalizeReservation>
     {
-        public Task Consume(ConsumeContext<FinalizeReservation> context) =>
-            reservationRepository.GetAndUpdate(
+        public async Task Consume(ConsumeContext<FinalizeReservation> context)
+        {
+            await reservationRepository.GetAndUpdate(
                 context.Message.ReservationId,
                 reservation => reservation.Finalize(context.Message.ReservationId)
             );
+        }
     }
 }

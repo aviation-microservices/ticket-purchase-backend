@@ -14,7 +14,7 @@ namespace Tickets.Api.Controllers;
 public class TicketController(ICommandBus commandBus, IQuerySession querySession) : ControllerBase
 {
     [HttpGet]
-    public async Task<IActionResult> GetReservations()
+    public async Task<IActionResult> GetTickets()
     {   
         return Ok(await querySession.Query<Ticket>().ToListAsync());
     }
