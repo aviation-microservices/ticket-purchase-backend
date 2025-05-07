@@ -23,7 +23,7 @@ public class OrderSagaSate :
     public int CurrentState { get; set; }
     public int ConfirmedEventStatus { get; set; }
     public HashSet<Guid> Tickets { get; set; } = [];
-
+    public IQuerySession QuerySession { get; set; }
 }
 public class OrderSaga :
     MassTransitStateMachine<OrderSagaSate>
@@ -44,8 +44,10 @@ public class OrderSaga :
     public Event<FinishedPayment> FinishedPayment { get; private set; }
     public Event ConfirmedAll { get; private set; }
 
-    public OrderSaga(IQuerySession querySession)
+    public OrderSaga()
     {
+        
+
         InstanceState(
             x => x.CurrentState,
             Start,
@@ -64,12 +66,14 @@ public class OrderSaga :
         Event(() => CreatedTicket, x => x.CorrelateById(context => context.Message.OrderId));
         Event(() => FinishedPayment, x => x.CorrelateById(context => context.Message.OrderId));
 
-        DuringAny(
-            );
+        WhenEnterAny(eventActivities => eventActivities.Then(context =>
+            context.Saga.QuerySession = context.GetServiceOrCreateInstance<IQuerySession>()));
 
         Initially(
             When(OrderStarted)
-                .Then(context => context.Saga.ReservationId = context.Message.Reservation)
+                .Then(context => 
+                    context.Saga.ReservationId = context.Message.Reservation
+                    )
                 .TransitionTo(Start),   
             When(OrderCanceled)
                 .TransitionTo(Canceled),
@@ -84,22 +88,34 @@ public class OrderSaga :
                 .TransitionTo(UserConfirmed)
                 .ThenAsync(async context =>
                 {
-                    var order = await querySession.LoadAsync<Order>(context.Saga.CorrelationId);
-                    foreach (var passenger in order!.PassengersInfo)
+                    var order = await context.Saga.QuerySession.LoadAsync<Order>(context.Saga.CorrelationId);
+                    if (order!.PassengersInfo.Length > 0)
                     {
-                        await context.Publish(CreateTicket.Create(
-                            Guid.NewGuid(),
-                            passenger.Split(',')[0],
-                            passenger.Split(',')[1],
-                            Random.Shared.Next(),
-                            order.FlightId,
-                            order.Id
-                        ));
+                        foreach (var passenger in order!.PassengersInfo)
+                        {
+                            await context.Publish(CreateTicket.Create(
+                                Guid.NewGuid(),
+                                passenger.Split(',')[0],
+                                passenger.Split(',')[1],
+                                Random.Shared.Next(),
+                                order.FlightId,
+                                order.Id
+                            ));
+                        }
+                    }
+                    else
+                    {
+                        await context.Publish(
+                            ConfirmingTickets.ConfirmTickets.Create(
+                                context.Saga.CorrelationId,
+                                context.Saga.Tickets.ToArray()
+                            )
+                        );
                     }
                 })
-                .Publish(async context =>
+                .PublishAsync(async context =>
                 {
-                    var order = await querySession.LoadAsync<Order>(context.Saga.CorrelationId);
+                    var order = await context.Saga.QuerySession.LoadAsync<Order>(context.Saga.CorrelationId);
                     return new MakePayment(context.Saga.CorrelationId, order!.Amount);
                 }),
             When(OrderCompleted)
@@ -116,8 +132,8 @@ public class OrderSaga :
                 .Then(context => context.Saga.Tickets.Add(context.Message.TicketId))
                 .IfAsync(async context =>
                     {
-                        var order = await querySession.LoadAsync<Order>(context.Saga.CorrelationId);
-                        return context.Saga.Tickets.Count == order!.PassengersInfo.Count;
+                        var order = await context.Saga.QuerySession.LoadAsync<Order>(context.Saga.CorrelationId);
+                        return context.Saga.Tickets.Count == order!.PassengersInfo.Length;
                     },
                     eventActivities => eventActivities.Publish(context =>
                         ConfirmingTickets.ConfirmTickets.Create(
@@ -128,9 +144,12 @@ public class OrderSaga :
                 ),
             When(FinishedPayment)
                 .IfElse(
-                    context => context.Message.Result,
+                    context =>
+                    {
+                        return context.Message.Result;
+                    },
                     eventActivities => eventActivities
-                        .Publish(context => ConfirmingOrder.ConfirmOrder.Create(context.Message.OrderId)),
+                        .Publish(context => ConfirmingPayment.ConfirmPayment.Create(context.Message.OrderId)),
                     eventActivities => eventActivities
                         .Publish(context => CancelingOrder.CancelOrder.Create(
                             context.Message.OrderId,
@@ -155,7 +174,6 @@ public class OrderSaga :
             Ignore(ConfirmedAll));
         
         WhenEnter(Confirmed, eventActivity => eventActivity
-            .Publish(context => ConfirmOrder.Create(context.Saga.CorrelationId))
             .Publish(context => new ConfirmedOrder(context.Saga.CorrelationId, context.Saga.ReservationId)));
         WhenEnter(Completed, eventActivity => eventActivity
             .Publish(context => CompleteOrder.Create(context.Saga.CorrelationId))

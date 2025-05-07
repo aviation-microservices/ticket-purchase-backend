@@ -6,6 +6,8 @@ public enum OrderStatus
     OrderConfirmed,
     PaymentConfirmed,
     TicketsCreated,
+    ConfirmedAll,
+    Completed,
     OrderCancelByUser,
     OrderCancelByPayment,
     OrderCancelByOther,

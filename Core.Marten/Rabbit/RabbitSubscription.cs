@@ -61,7 +61,10 @@ public class RabbitSubscription : SubscriptionBase
         CancellationToken cancellationToken)
     {
         foreach (var @event in page.Events)
-            await EventBus.Publish(@event.Data.GetType(), @event.Data, cancellationToken);
+        {
+            await EventBus.Publish(@event.Data, cancellationToken);
+        }
+
 
         return NullChangeListener.Instance; 
     }

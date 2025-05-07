@@ -7,18 +7,18 @@ public abstract record OrderEvent
         Guid UserId,
         Guid FlightId,
         DateTime OrderStartDate,
-        decimal Amount,
+        double Amount,
         Guid Reservation,
-        List<string> PassengersInfo) : OrderEvent
+        string[] PassengersInfo) : OrderEvent
     {
         public static OrderStarted Create(
             Guid orderId,
             Guid userId,
             Guid flightId,
             DateTime orderStartDate,
-            decimal amount,
+            double amount,
             Guid reservation,
-            List<string> passengersInfo) =>
+            string[] passengersInfo) =>
             new(
                 orderId,
                 userId,

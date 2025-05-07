@@ -2,4 +2,4 @@
 namespace Flights.Flights.CalculateFlight;
 
 public record CalculateFlight(Guid FlightId, int Adult, int Child);
-public record CalculateFlightAnswer(decimal Amount);
+public record CalculateFlightAnswer(double Amount);

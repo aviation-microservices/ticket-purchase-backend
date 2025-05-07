@@ -8,14 +8,14 @@ public class Order : Aggregate<OrderEvent>
     public DateTime OrderStartDate { get; set; } = DateTime.Now;
     public Guid UserId { get; set; } = Guid.Empty;
     public Guid FlightId { get; set; } = Guid.Empty;
-    public decimal Amount { get; set; } = decimal.Zero;
+    public double Amount { get; set; }
     public Guid Reservation { get; set; }
     public OrderStatus Status { get; set; } = OrderStatus.Started;
-    public List<string> PassengersInfo { get; set; }
+    public string[] PassengersInfo { get; set; }
     public Guid[] TicketsId { get; set; }
 
-    private Order(Guid orderId, Guid userId, Guid flightId, DateTime orderStartDate, decimal amount,
-        Guid reservation, List<string> passengersInfo) =>
+    private Order(Guid orderId, Guid userId, Guid flightId, DateTime orderStartDate, double amount,
+        Guid reservation, string[] passengersInfo) =>
         Enqueue(
             OrderStarted.Create(
                 orderId,
@@ -35,9 +35,9 @@ public class Order : Aggregate<OrderEvent>
         Guid userId,
         Guid flightId,
         DateTime orderStartDate,
-        decimal amount,
+        double amount,
         Guid reservation,
-        List<string> passengersInfo
+        string[] passengersInfo
     ) => new(orderId, userId, flightId, orderStartDate, amount, reservation, passengersInfo);
 
     public void Confirm() =>
@@ -81,14 +81,17 @@ public class Order : Aggregate<OrderEvent>
                 Status = OrderStatus.OrderConfirmed;
                 break;
             case OrderPaymentConfirmed:
-                Status = OrderStatus.PaymentConfirmed;
+                Status = Status.HasFlag(OrderStatus.TicketsCreated) ? OrderStatus.ConfirmedAll : OrderStatus.PaymentConfirmed;
                 break;
             case OrderTicketsConfirmed orderTicketsConfirmed:
-                Status = OrderStatus.TicketsCreated;
+                Status = Status.HasFlag(OrderStatus.PaymentConfirmed) ? OrderStatus.ConfirmedAll : OrderStatus.PaymentConfirmed;
                 TicketsId = orderTicketsConfirmed.TicketsId;
                 break;
             case OrderCanceled orderCanceled:
                 Status = orderCanceled.Status;
+                break;
+            case OrderCompleted:
+                Status = OrderStatus.Completed;
                 break;
         }
     }

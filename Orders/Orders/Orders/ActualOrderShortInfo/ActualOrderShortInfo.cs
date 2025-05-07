@@ -3,7 +3,7 @@ using Marten.Linq.Parsing.Operators;
 
 namespace Orders.Orders.ActualOrderShortInfo;
 
-public record ActualOrderShortInfo(Guid OrderId, Guid UserId, decimal Amount, OrderStatus OrderStatus): IRabbitEvent;
+public record ActualOrderShortInfo(Guid OrderId, Guid UserId, double Amount, OrderStatus OrderStatus): IRabbitEvent;
 
 public class ActualOrderShortInfoTransformer : ITransformIntoRabbitEvent<Order, ActualOrderShortInfo>
 {

@@ -14,8 +14,8 @@ public class Flight
     public DateTime ArrivalDate { get; set; } = new DateTime();
     public string DepartureAirport { get; set; } = "";
     public string ArrivalAirport { get; set; } = "";
-    public decimal AdultPrice { get; set; } = 0;
-    public decimal ChildPrice { get; set; } = 0;
+    public double AdultPrice { get; set; } = 0;
+    public double ChildPrice { get; set; } = 0;
     public int Passengers { get; set; } = 0;
     public Guid Airplane { get; set; }
 
@@ -24,8 +24,8 @@ public class Flight
         DateTime arrivalDate,
         string departureAirport,
         string arrivalAirport,
-        decimal adultPrice,
-        decimal childPrice,
+        double adultPrice,
+        double childPrice,
         int passengers,
         Guid airplane) =>
         Enqueue(
@@ -50,8 +50,8 @@ public class Flight
         DateTime arrivalDate,
         string departureAirport,
         string arrivalAirport,
-        decimal adultPrice,
-        decimal childPrice,
+        double adultPrice,
+        double childPrice,
         int passengers,
         Guid airplane
     ) => new(

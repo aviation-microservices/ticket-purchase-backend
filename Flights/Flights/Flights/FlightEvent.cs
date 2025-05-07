@@ -10,8 +10,8 @@ public abstract record FlightEvent
         DateTime ArrivalDate,
         string DepartureAirport,
         string ArrivalAirport,
-        decimal AdultPrice,
-        decimal ChildPrice,
+        double AdultPrice,
+        double ChildPrice,
         int Passengers,
         Guid Airplane
     ) : FlightEvent
@@ -22,8 +22,8 @@ public abstract record FlightEvent
             DateTime arrivalDate,
             string departureAirport,
             string arrivalAirport,
-            decimal adultPrice,
-            decimal childPrice,
+            double adultPrice,
+            double childPrice,
             int passengers,
             Guid airplane) =>
             new(

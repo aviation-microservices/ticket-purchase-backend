@@ -20,7 +20,7 @@ public class ReservationSagaSate :
 
     public int Passengers { get; set; }
     public Guid FlightId { get; set; }
-    public decimal Amount { get; set; }
+    public double Amount { get; set; }
 }
 
 public class ReservationSaga :

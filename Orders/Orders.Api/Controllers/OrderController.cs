@@ -44,7 +44,7 @@ public class OrderController(ICommandBus commandBus, IQuerySession querySession)
     public async Task<IActionResult> CompleteOrder(Guid id)
     {
         await commandBus.Publish(
-            Orders.ConfirmingOrder.ConfirmOrder.Create(
+            Orders.CompletingOrder.CompleteOrder.Create(
                 id
             )
         );

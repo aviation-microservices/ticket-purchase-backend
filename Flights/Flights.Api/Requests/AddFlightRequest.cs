@@ -8,8 +8,8 @@ public record AddFlightRequest(
     DateTime ArrivalDate,
     string DepartureAirport,
     string ArrivalAirport,
-    decimal AdultPrice,
-    decimal ChildPrice,
+    double AdultPrice,
+    double ChildPrice,
     int Passengers,
     Guid Airplane
     );

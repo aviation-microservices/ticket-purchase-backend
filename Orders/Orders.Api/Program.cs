@@ -5,7 +5,6 @@ using Marten.Exceptions;
 using MassTransit;
 using Orders;
 using Orders.Orders;
-using Config = Orders.Orders.Config;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -20,8 +19,10 @@ builder
 
 builder.AddMassTransitRabbitMq<ICommandBus>("rabbit", massTransitConfiguration: x=>
 {
-    Config.AddCommandHandlers(x);
-    Config.AddSaga(x);
+    Orders.Orders.Config.AddCommandHandlers(x);
+    Orders.Payments.Config.AddCommandHandlersPayments(x);
+    Orders.Orders.Config.AddSaga(x);
+
 });
 
 builder.AddMassTransitRabbitMq<IEventBus>("rabbit");

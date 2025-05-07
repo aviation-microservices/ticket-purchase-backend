@@ -9,7 +9,7 @@ public record StartOrder(
     Guid OrderId,
     Guid UserId,
     DateTime OrderStartDate,
-    decimal Amount,
+    double Amount,
     Guid Reservation,
     List<string> PassengersInfo
     )
@@ -18,7 +18,7 @@ public record StartOrder(
         Guid orderId,
         Guid userId,
         DateTime orderStartDate,
-        decimal amount,
+        double amount,
         Guid reservation,
         List<string> passengersInfo) =>
         new(

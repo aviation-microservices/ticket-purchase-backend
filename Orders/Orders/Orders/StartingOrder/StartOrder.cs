@@ -9,9 +9,9 @@ public record StartOrder(
     Guid UserId,
     Guid FlightId,
     DateTime OrderStartDate,
-    decimal Amount,
+    double Amount,
     Guid Reservation,
-    List<string> PassengersInfo
+    string[] PassengersInfo
     )
 {
     public static StartOrder Create(
@@ -19,9 +19,9 @@ public record StartOrder(
         Guid userId,
         Guid flightId,
         DateTime orderStartDate,
-        decimal amount,
+        double amount,
         Guid reservation,
-        List<string> passengersInfo) =>
+        string[] passengersInfo) =>
         new(
             orderId,
             userId,

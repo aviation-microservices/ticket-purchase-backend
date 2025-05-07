@@ -19,7 +19,6 @@ public static class Config
     internal static IServiceCollection AddOrder(this IServiceCollection services) =>
         services
             .AddRepository<Order>()
-            .AddSingleton(x => x.GetRequiredService<IQuerySession>())
             .AddTransient<ITransformIntoRabbitEvent<Order, ActualOrderShortInfo.ActualOrderShortInfo>, ActualOrderShortInfoTransformer>();
 
     public static void AddCommandHandlers(IBusRegistrationConfigurator services)
@@ -27,7 +26,6 @@ public static class Config
         services.AddConsumer<StartOrderHandler>();
         services.AddConsumer<ConfirmOrderHandler>();
         services.AddConsumer<ConfirmPaymentHandler>();
-        services.AddConsumer<ConfirmOrderHandler>();
         services.AddConsumer<ConfirmTicketsHandler>();
         services.AddConsumer<CancelOrderHandler>();
         services.AddConsumer<CompleteOrderHandler>();
