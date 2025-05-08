@@ -20,6 +20,11 @@ builder
 
 builder.AddMassTransitRabbitMq<ICommandBus>("rabbit", massTransitConfiguration: Flights.Config.AddCommandHandlers);
 
+builder.Services.AddCors(o =>
+{
+    o.AddPolicy("AllowAll", p => p.AllowAnyOrigin().AllowAnyHeader().AllowAnyMethod());
+});
+
 builder.AddMassTransitRabbitMq<IEventBus>("rabbit");
 
 var app = builder
@@ -29,6 +34,7 @@ var app = builder
 //app.UseHttpsRedirection();
 
 app.UseAuthorization();
+app.UseCors("AllowAll");
 
 app.MapControllers();
 

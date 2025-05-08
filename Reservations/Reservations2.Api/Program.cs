@@ -23,6 +23,11 @@ builder
     .AddQuartzHostedService(q => q.WaitForJobsToComplete = true)
     .AddSwaggerGen();
 
+builder.Services.AddCors(o =>
+{
+    o.AddPolicy("AllowAll", p => p.AllowAnyOrigin().AllowAnyHeader().AllowAnyMethod());
+});
+
 builder.Services.AddMassTransit<ICommandBus>(x =>
 {
     x.SetKebabCaseEndpointNameFormatter();
@@ -50,6 +55,7 @@ var app = builder
 //app.UseHttpsRedirection();
 app.UseRouting();
 app.UseAuthorization();
+app.UseCors("AllowAll");
 
 app.MapControllers();
 

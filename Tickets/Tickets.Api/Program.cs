@@ -9,6 +9,11 @@ using Config = Tickets.Tickets.Config;
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.Services.AddCors(o =>
+{
+    o.AddPolicy("AllowAll", p => p.AllowAnyOrigin().AllowAnyHeader().AllowAnyMethod());
+});
+
 builder
     .Services
     .AddNpgsqlDataSource(builder.Configuration.GetConnectionString("tickets") ?? throw new ArgumentException())
@@ -31,6 +36,7 @@ var app = builder
 app.UseHttpsRedirection();
 
 app.UseAuthorization();
+app.UseCors("AllowAll");
 
 app.MapControllers();
 

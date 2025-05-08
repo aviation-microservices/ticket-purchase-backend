@@ -18,6 +18,11 @@ builder
     .Services
     .AddSwaggerGen();
 
+builder.Services.AddCors(o =>
+{
+    o.AddPolicy("AllowAll", p => p.AllowAnyOrigin().AllowAnyHeader().AllowAnyMethod());
+});
+
 
 builder.AddMassTransitRabbitMq<ICommandBus>("rabbit", massTransitConfiguration: Config.AddCommandHandlers);
 
@@ -28,6 +33,7 @@ var app = builder
     .MapDefaultEndpoints();
 
 //app.UseHttpsRedirection();
+app.UseCors("AllowAll");
 
 app.UseAuthorization();
 

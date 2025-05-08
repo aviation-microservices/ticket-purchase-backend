@@ -74,5 +74,13 @@ namespace Reservations.Reservations
             public static PassengerRemoved Create(Guid passengerId, Guid reservationId) =>
                 new(passengerId, reservationId);
         }
+
+        public record ReservationCanceled(
+            Guid ReservationId
+        ) : ReservationEvent
+        {
+            public static ReservationCanceled Create(Guid reservationId) =>
+                new(reservationId);
+        }
     }
 }

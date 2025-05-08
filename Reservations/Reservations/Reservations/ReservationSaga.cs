@@ -24,7 +24,7 @@ public class ReservationSagaSate :
     public double Amount { get; set; }
     public IQuerySession? QuerySession { get; set; }
     public Guid? GetAmountRequestId { get; set; }
-
+    public Guid? CancelingReservationTimeoutTokenId { get; set; }
 }
 
 public class ReservationSaga :
@@ -43,6 +43,7 @@ public class ReservationSaga :
     public Event<ReservationEvent.ReservationFinalized> ReservationFinalized { get; private set; }
     public Event<ConfirmedOrder> OrderConfirmed { get; private set; }
     public Event<CanceledOrder> CanceledOrder { get; private set; }
+    public Schedule<ReservationSagaSate, CancelingReservation.CancelingReservation> CancelingReservationTimeout { get; private set; }
 
 
     public ReservationSaga()
@@ -54,6 +55,11 @@ public class ReservationSaga :
         Event(() => OrderConfirmed, x => x.CorrelateById(context => context.Message.ReservationId));
         Event(() => CanceledOrder, x => x.CorrelateById(context => context.Message.ReservationId));
         Request(() => GetAmount, x => x.GetAmountRequestId);
+        Schedule(() => CancelingReservationTimeout, instance => instance.CancelingReservationTimeoutTokenId, s =>
+        {
+            s.Delay = TimeSpan.FromMinutes(2);
+            s.Received = r => r.CorrelateById(context => context.Message.ReservationId);
+        });
 
         InstanceState(
             x => x.CurrentState,
@@ -68,7 +74,10 @@ public class ReservationSaga :
         WhenEnterAny(eventActivities => eventActivities.Then(context =>
             context.Saga.QuerySession ??= context.GetServiceOrCreateInstance<IQuerySession>()));
 
-        //WhenEnter(Initial, eventActivities => eventActivities.Schedule());
+        WhenEnter(Initial, eventActivities => eventActivities
+            .Schedule(CancelingReservationTimeout,
+                context => CancelingReservation.CancelingReservation.Create(context.Saga.CorrelationId))
+        );
 
         Initially(
             When(ReservationMade)
@@ -131,6 +140,7 @@ public class ReservationSaga :
             Ignore(ReservationMade),
             Ignore(ReservationFinalized));
 
+         WhenEnter(DuringOrder, eventActivity => eventActivity.Unschedule(CancelingReservationTimeout));
 
         WhenEnter(Ended, eventActivity => eventActivity.Finalize());
 
@@ -140,9 +150,12 @@ public class ReservationSaga :
                 for (int i = 0; i < context.Saga.Passengers; i++)
                     context.Publish(new UnreserveSeat(context.Saga.FlightId));
             })
+            .Publish(context => CancelingReservation.CancelingReservation.Create(context.Saga.CorrelationId))
             .Finalize());
 
         DuringAny(
+            When(CancelingReservationTimeout.Received)
+                .TransitionTo(Canceled),
             When(PassengerAdded)
                 .Publish(context =>
                     new ReserveSeat(context.Saga.FlightId)

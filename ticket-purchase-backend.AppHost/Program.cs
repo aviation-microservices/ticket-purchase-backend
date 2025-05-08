@@ -7,10 +7,9 @@ var rabbit = builder
     .WithManagementPlugin();
 
 var postgres = builder
-    .AddPostgres("postgres")  
+    .AddPostgres("postgres")
     .WithEnvironment("POSTGRES_MULTIPLE_DATABASES", "users,orders,reservations,flights,tickets")
     .WithInitBindMount("./Postgres/Init")
-    //.WithPgAdmin()
     .WithPgWeb(x => x.WithExternalHttpEndpoints().PublishAsContainer());
 
 

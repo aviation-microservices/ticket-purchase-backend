@@ -66,12 +66,21 @@ namespace Reservations.Api.Controllers
 
 
                 Console.WriteLine($"Finalizing reservation: {reservation.Id}");
-                return Ok(new { reservationId = reservation.Id, orderId = reservation.Id ) });
+                return Ok(new { reservationId = reservation.Id, orderId = reservation.Id  });
             }
             catch (Exception ex)
             {
                 return StatusCode(500, ex.Message);
             }
+        }
+
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> CancelingReservations(Guid id)
+        {
+            await commandBus.Publish(
+                Reservations.CancelingReservation.CancelingReservation.Create(id)
+                );
+            return Ok();
         }
     }
 }
