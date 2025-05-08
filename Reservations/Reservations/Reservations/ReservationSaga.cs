@@ -8,6 +8,7 @@ using MassTransit;
 using Microsoft.CodeAnalysis;
 using Microsoft.FSharp.Control;
 using Orders.Orders;
+using Orders.Orders.StartingOrder;
 using Weasel.Postgresql.Tables;
 
 namespace Reservations.Reservations;
@@ -21,7 +22,9 @@ public class ReservationSagaSate :
     public int Passengers { get; set; }
     public Guid FlightId { get; set; }
     public double Amount { get; set; }
-    public IQuerySession QuerySession { get; set; }
+    public IQuerySession? QuerySession { get; set; }
+    public Guid? GetAmountRequestId { get; set; }
+
 }
 
 public class ReservationSaga :
@@ -50,7 +53,7 @@ public class ReservationSaga :
         Event(() => ReservationFinalized, x => x.CorrelateById(context => context.Message.ReservationId));
         Event(() => OrderConfirmed, x => x.CorrelateById(context => context.Message.ReservationId));
         Event(() => CanceledOrder, x => x.CorrelateById(context => context.Message.ReservationId));
-        Request(() => GetAmount);
+        Request(() => GetAmount, x => x.GetAmountRequestId);
 
         InstanceState(
             x => x.CurrentState,
@@ -63,21 +66,16 @@ public class ReservationSaga :
         );
 
         WhenEnterAny(eventActivities => eventActivities.Then(context =>
-            context.Saga.QuerySession = context.GetServiceOrCreateInstance<IQuerySession>()));
+            context.Saga.QuerySession ??= context.GetServiceOrCreateInstance<IQuerySession>()));
 
-        DuringAny(
-            When(PassengerAdded)
-                .Publish(context => new ReserveSeat(context.Saga.FlightId))
-                .Then(context => context.Saga.Passengers += 1),
-            When(PassengerRemoved)
-                .If(
-                    context => context.Saga.Passengers > 0,
-                    eventActivity => eventActivity
-                        .Publish(context => new UnreserveSeat(context.Saga.FlightId))
-                        .Then(context => context.Saga.Passengers -= 1)));
+        //WhenEnter(Initial, eventActivities => eventActivities.Schedule());
 
         Initially(
             When(ReservationMade)
+                .Then(context =>
+                {
+                    context.Saga.FlightId = context.Message.FlightId;
+                })
                 .TransitionTo(Start),
             When(PassengerRemoved)
                 .TransitionTo(Start),
@@ -93,47 +91,46 @@ public class ReservationSaga :
             Ignore(ReservationFinalized));
 
         During(InProgress,
-            When(PassengerRemoved)
-                .If(
-                    context => context.Saga.Passengers == 0,
-                    eventActivity => eventActivity.TransitionTo(Start)),
             When(ReservationFinalized)
                 .If(
                     context => context.Saga.Passengers > 0,
-                    eventActivity => eventActivity.TransitionTo(DuringOrder)),
+                    eventActivity => eventActivity
+                        .Request(GetAmount, async context =>
+                        {
+                            var reservation = await context.Saga.QuerySession.Query<Reservation>().FirstAsync(x => x.Id == context.Saga.CorrelationId);
+                            var adultCount = reservation!.Passengers.Count(x => DateTime.Now >= x.DateOfBirth.AddYears(18));
+                            var childCount = reservation.Passengers.Count(x => DateTime.Now < x.DateOfBirth.AddYears(18));
+                            return new CalculateFlight(context.Saga.FlightId, adultCount, childCount);
+                        })
+                        .TransitionTo(GetAmount.Pending)),
             Ignore(ReservationMade));
 
-        During(DuringOrder,
+        During(GetAmount.Pending,
             When(GetAmount.Completed)
-                .Then(context => context.Saga.Amount = context.Message.Amount)
+                .Then(context =>
+                {
+                    context.Saga.Amount = context.Message.Amount;
+                })
                 .PublishAsync(async context =>
                 {
-                    var reservation = await context.Saga.QuerySession
-                        .LoadAsync<Reservation>(((BehaviorContext<ReservationSagaSate>)context).Saga.CorrelationId);
-                    return StartOrder.Create(reservation!.Id, reservation.UserId, DateTime.Now, context.Saga.Amount,
+                    var reservation = await context.Saga.QuerySession.Query<Reservation>().FirstAsync(x => x.Id == context.Saga.CorrelationId);
+                    return StartOrder.Create(reservation!.Id, reservation.UserId, reservation.FlightId, DateTime.Now, context.Saga.Amount,
                         reservation.Id, reservation.Passengers.Select(x => $"{x.FirstName},{x.LastName}").ToList());
-                }),
+                })
+                .TransitionTo(DuringOrder),
+            When(GetAmount.Faulted)
+                .TransitionTo(Canceled),
+            When(GetAmount.TimeoutExpired)
+                .TransitionTo(Canceled));
+
+         During(DuringOrder,
             When(OrderConfirmed)
                 .TransitionTo(Final),
             When(CanceledOrder)
                 .TransitionTo(Canceled),
-            When(GetAmount.Faulted)
-                .TransitionTo(Canceled),    
-            When(GetAmount.TimeoutExpired)
-                .TransitionTo(Canceled),
             Ignore(ReservationMade),
-            Ignore(PassengerAdded),
-            Ignore(PassengerRemoved),
             Ignore(ReservationFinalized));
 
-        WhenEnter(DuringOrder, eventActivity => eventActivity
-            .Request(GetAmount,async context =>
-            {
-                var reservation = await context.Saga.QuerySession.LoadAsync<Reservation>(context.Saga.CorrelationId);
-                var adultCount = reservation!.Passengers.Count(x => DateTime.Now >= x.DateOfBirth.AddYears(18));
-                var childCount = reservation.Passengers.Count(x => DateTime.Now < x.DateOfBirth.AddYears(18));
-                return await context.Init<CalculateFlight>(new CalculateFlight(context.Saga.FlightId, adultCount, childCount));
-            }));
 
         WhenEnter(Ended, eventActivity => eventActivity.Finalize());
 
@@ -144,5 +141,20 @@ public class ReservationSaga :
                     context.Publish(new UnreserveSeat(context.Saga.FlightId));
             })
             .Finalize());
+
+        DuringAny(
+            When(PassengerAdded)
+                .Publish(context =>
+                    new ReserveSeat(context.Saga.FlightId)
+                )
+                .Then(context => context.Saga.Passengers += 1),
+            When(PassengerRemoved)
+                .If(
+                    context => context.Saga.Passengers > 0,
+                    eventActivity => eventActivity
+                        .Publish(context =>
+                            new UnreserveSeat(context.Saga.FlightId)
+                        )
+                        .Then(context => context.Saga.Passengers -= 1)));
     }
 }

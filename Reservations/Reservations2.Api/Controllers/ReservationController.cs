@@ -4,6 +4,7 @@ using MassTransit;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Orders.Orders;
+using Orders.Orders.StartingOrder;
 using Reservations.Api.Requests;
 using Reservations.Reservations;
 using Reservations.Reservations.FinalizingReservation;
@@ -43,6 +44,8 @@ namespace Reservations.Api.Controllers
             return Ok(id);
         }
 
+
+         
         [HttpPost("{id}/Finalize")]
         public async Task<IActionResult> FinalizeReservation(Guid id)
         {
@@ -55,13 +58,15 @@ namespace Reservations.Api.Controllers
                     return NotFound(id);
                 }
 
-                var result = await commandBus.Request<FinalizeReservation, StartOrder>(
+                await commandBus.Publish(
                     Reservations.FinalizingReservation.FinalizeReservation.Create(
                         reservation.Id
                     )
                 );
+
+
                 Console.WriteLine($"Finalizing reservation: {reservation.Id}");
-                return Ok(new { reservationId = reservation.Id, orderId = result.Message.OrderId });
+                return Ok(new { reservationId = reservation.Id, orderId = reservation.Id ) });
             }
             catch (Exception ex)
             {

@@ -4,8 +4,7 @@ var builder = DistributedApplication.CreateBuilder(args);
 
 var rabbit = builder
     .AddRabbitMQ("rabbit")
-    .WithAnnotation(new ContainerImageAnnotation { Image = "rabbitmq:3-management" })
-    .WithEndpoint(name: "management", scheme: "http", targetPort: 15672);
+    .WithManagementPlugin();
 
 var postgres = builder
     .AddPostgres("postgres")  

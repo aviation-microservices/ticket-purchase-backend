@@ -5,6 +5,9 @@ using Marten.Exceptions;
 using MassTransit;
 using Reservations;
 using Reservations.Reservations;
+using System.Reflection;
+using System.Xml.Linq;
+using Quartz;
 using ResConfig = Reservations.Reservations.Config;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -16,16 +19,28 @@ builder
     .AddReservationsModule()
     .AddControllers()
     .Services
+    .AddQuartz(q => q.UseMicrosoftDependencyInjectionJobFactory())
+    .AddQuartzHostedService(q => q.WaitForJobsToComplete = true)
     .AddSwaggerGen();
 
-builder.AddMassTransitRabbitMq<ICommandBus>(
-    "rabbit",
-    massTransitConfiguration: x =>
+builder.Services.AddMassTransit<ICommandBus>(x =>
+{
+    x.SetKebabCaseEndpointNameFormatter();
+    x.SetInMemorySagaRepositoryProvider();
+    x.AddQuartzConsumers();
+    x.AddMessageScheduler(new Uri("queue:scheduler"));
+
+    ResConfig.AddCommandHandlers(x);
+    ResConfig.AddSaga(x);
+
+    x.UsingRabbitMq((context, cfg) =>
     {
-        ResConfig.AddCommandHandlers(x);
-        ResConfig.AddSaga(x);
-    }
-);
+        cfg.Host(new Uri(builder.Configuration["ConnectionStrings:" + "rabbit"] ?? string.Empty));
+        cfg.UseMessageScheduler(new Uri("queue:scheduler"));
+        cfg.ConfigureEndpoints(context);
+    });
+});
+
 
 builder.AddMassTransitRabbitMq<IEventBus>("rabbit");
 

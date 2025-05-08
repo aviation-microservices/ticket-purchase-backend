@@ -17,6 +17,12 @@ public class OrderController(ICommandBus commandBus, IQuerySession querySession)
         return Ok(await querySession.Query<Order>().ToListAsync());
     }
 
+    [HttpGet]
+    public async Task<IActionResult> GetOrdersByReservation([FromQuery] Guid reservationId)
+    {
+        return Ok(await querySession.Query<Order>().FirstAsync(x => x.Reservation == reservationId));
+    }
+
     [HttpGet("{id}/Cancel")]
     public async Task<IActionResult> CancelOrder(Guid id)
     {
