@@ -66,7 +66,7 @@ namespace Reservations.Api.Controllers
 
 
                 Console.WriteLine($"Finalizing reservation: {reservation.Id}");
-                return Ok(new { reservationId = reservation.Id, orderId = reservation.Id ) });
+                return Ok(new { reservationId = reservation.Id, orderId = reservation.Id });
             }
             catch (Exception ex)
             {
