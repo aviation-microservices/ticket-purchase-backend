@@ -1,7 +1,7 @@
 ﻿using Core.Marten.Commands;
 using MassTransit;
 using Microsoft.AspNetCore.Mvc;
-using Reservations.Api.Requests;
+using Reservations2.Api.Requests;
 
 namespace Reservations2.Api.Controllers
 {

@@ -8,13 +8,20 @@ using Flights.Flights.RemovingFlight;
 using Flights.Flights.ReservingSeat;
 using Flights.Flights.UnreservingSeat;
 using Flights.Flights.CalculateFlight;
+using Marten.Events.Aggregation;
+using Flights.Flights.FlightStatistics;
+using Flights.Flights.Subscriptions;
+using JasperFx.Core;
 
 namespace Flights.Flights;
 
 public static class Config
 {
     internal static IServiceCollection AddFlight(this IServiceCollection services) =>
-        services.AddRepository<Flight>();
+        services
+            .AddRepository<Flight>()
+            .AddSingleton<FlightSubscription>()
+            .AddSingleton<FlightStatisticsSubscription>();
 
     public static void AddCommandHandlers(IBusRegistrationConfigurator services)
     {
@@ -29,8 +36,14 @@ public static class Config
         services.AddConsumer<CalculateFlightHandler>();
     }
 
-    internal static void ConfigureFlight(this StoreOptions options)
+    internal static void ConfigureFlight(this StoreOptions options, IServiceProvider sp)
     {
         options.Projections.Snapshot<Flight>(SnapshotLifecycle.Inline);
+        options.Projections.Add<FlightStatisticsProjection>(ProjectionLifecycle.Inline);
+        options.Projections.Subscribe(sp.GetService<FlightSubscription>(),
+            conf => conf.FilterIncomingEventsOnStreamType(typeof(Flight)));
+        options.Projections.Subscribe(sp.GetService<FlightStatisticsSubscription>(),
+            conf => conf.FilterIncomingEventsOnStreamType(typeof(FlightStatistics.FlightStatistics)));
+
     }
 }

@@ -1,15 +1,10 @@
 ﻿using Core.Marten.Commands;
 using Marten;
-using MassTransit;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using Orders.Orders;
-using Orders.Orders.StartingOrder;
-using Reservations.Api.Requests;
 using Reservations.Reservations;
-using Reservations.Reservations.FinalizingReservation;
+using Reservations2.Api.Requests;
 
-namespace Reservations.Api.Controllers
+namespace Reservations2.Api.Controllers
 {
     [ApiController] 
     [Route("api/[controller]")]
@@ -34,7 +29,7 @@ namespace Reservations.Api.Controllers
             {
             Guid id = Guid.NewGuid();
             await commandBus.Publish(
-                Reservations.MakingReservation.MakeReservation.Create(
+                Reservations.Reservations.MakingReservation.MakeReservation.Create(
                     id,
                     request.ReservationDate,
                     request.UserId,
@@ -59,7 +54,7 @@ namespace Reservations.Api.Controllers
                 }
 
                 await commandBus.Publish(
-                    Reservations.FinalizingReservation.FinalizeReservation.Create(
+                    Reservations.Reservations.FinalizingReservation.FinalizeReservation.Create(
                         reservation.Id
                     )
                 );
@@ -78,7 +73,7 @@ namespace Reservations.Api.Controllers
         public async Task<IActionResult> CancelingReservations(Guid id)
         {
             await commandBus.Publish(
-                Reservations.CancelingReservation.CancelingReservation.Create(id)
+                Reservations.Reservations.CancelingReservation.CancelingReservation.Create(id)
                 );
             return Ok();
         }

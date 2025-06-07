@@ -5,7 +5,7 @@ using MassTransit;
 using Microsoft.AspNetCore.Mvc;
 using Users.Api.Requests;
 using Users.Users;
-using Users.Users.GetShortUserInfo;
+using Users.Users.GettingShortUserInfo;
 using Users.Users.RemovingUser;
 using Users.Users.SigningInUser;
 
