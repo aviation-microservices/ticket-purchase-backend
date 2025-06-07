@@ -6,6 +6,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Flights.Airplanes;
 using Flights.Flights;
+using Flights.Flights.Subscriptions;
 using Marten.Events.Daemon.Resiliency;
 
 namespace Flights;
@@ -31,11 +32,12 @@ public static class Config
 
     public static IServiceCollection AddFlightModule(this IServiceCollection services) =>
         services
-            .AddMarten(opt => opt.ConfigureFlight())
+            .AddMarten()
             .AddAsyncDaemon(DaemonMode.HotCold)
             .UseLightweightSessions()
             .UseNpgsqlDataSource()
             .InitializeWith()
             .Services
+            .ConfigureMarten((sp, opt) => opt.ConfigureFlight(sp))
             .AddFlight();
 }

@@ -10,7 +10,7 @@ using Reservations.Reservations.ReservationShortInfo;
 using Users.Users.RegisteringUser;
 using Users.Users.RemovingUser;
 
-namespace Users.Users.GetShortUserInfo;
+namespace Users.Users.GettingShortUserInfo;
 
 public record ShortUserInfo(Guid Id, string Email, IList<ActualOrderShortInfo> Orders, IList<ReservationShortInfo> Reservations);
 
@@ -19,7 +19,7 @@ public class ShortUserInfoProjection :
 {
     public ShortUserInfoProjection()
     {
-        DeleteEvent<RemoveUser>();
+        DeleteEvent<UserEvent.UserRemoved>();
     }
 
     public ShortUserInfo Create(UserEvent.UserRegistered started)
