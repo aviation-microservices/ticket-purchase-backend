@@ -23,7 +23,7 @@ var ticketsDb = postgres.AddDatabase("tickets");
 builder.AddProject<Projects.Reservations2_Api>("reservations2-api")
     .WithReference(reservationsDb)
     .WithReference(rabbit)
-    .WaitFor(postgres)
+    .WaitFor(reservationsDb)
     .WaitFor(rabbit)
     .WithReplicas(1);
 
@@ -31,7 +31,7 @@ builder
     .AddProject<Projects.Users_Api>("users-api") 
     .WithReference(usersDb)
     .WithReference(rabbit)
-    .WaitFor(postgres)
+    .WaitFor(usersDb)
     .WaitFor(rabbit)
     .WithReplicas(1);
 
@@ -39,7 +39,7 @@ builder
     .AddProject<Projects.Orders_Api>("orders-api")
     .WithReference(ordersDb)
     .WithReference(rabbit)
-    .WaitFor(postgres)
+    .WaitFor(ordersDb)
     .WaitFor(rabbit)
     .WithReplicas(1);
 
@@ -47,14 +47,14 @@ builder
     .AddProject<Projects.Flights_Api>("flights-api")
     .WithReference(flightsDb)
     .WithReference(rabbit)
-    .WaitFor(postgres)
+    .WaitFor(flightsDb)
     .WaitFor(rabbit)
     .WithReplicas(1);
 
 builder.AddProject<Projects.Tickets_Api>("tickets-api")
     .WithReference(ticketsDb)
     .WithReference(rabbit)
-    .WaitFor(postgres)
+    .WaitFor(ticketsDb)
     .WaitFor(rabbit)
     .WithReplicas(1);
 

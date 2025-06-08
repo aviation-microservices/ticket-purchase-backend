@@ -12,7 +12,6 @@ builder
     .AddServiceDefaults()
     .Services
     .AddNpgsqlDataSource(builder.Configuration.GetConnectionString("flights") ?? throw new ArgumentException())
-    .AddAirplaneModule()
     .AddFlightModule()
     .AddControllers()
     .Services
