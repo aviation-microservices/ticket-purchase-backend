@@ -65,6 +65,28 @@ public class Flight
         passengers,
         airplane);
 
+    public void Edit(
+        DateTime departureDate,
+        DateTime arrivalDate,
+        string departureAirport,
+        string arrivalAirport,
+        double adultPrice,
+        double childPrice,
+        int passengers,
+        Guid airplane
+    ) => Enqueue(
+        FlightEdited.Create(
+            Id,
+            departureDate,
+            arrivalDate,
+            departureAirport,
+            arrivalAirport,
+            adultPrice,
+            childPrice,
+            passengers,
+            airplane)
+    );
+
     public void Remove(Guid flightId) =>
         Enqueue(
             FlightRemoved.Create(flightId)
@@ -94,6 +116,16 @@ public class Flight
                 ChildPrice = flightAdded.ChildPrice;
                 Passengers = flightAdded.Passengers;
                 Airplane = flightAdded.Airplane;
+                break;
+            case FlightEdited flightEdited:
+                DepartureDate = flightEdited.DepartureDate;
+                ArrivalDate = flightEdited.ArrivalDate;
+                DepartureAirport = flightEdited.DepartureAirport;
+                ArrivalAirport = flightEdited.ArrivalAirport;
+                AdultPrice = flightEdited.AdultPrice;
+                ChildPrice = flightEdited.ChildPrice;
+                Passengers = flightEdited.Passengers;
+                Airplane = flightEdited.Airplane;
                 break;
             case FlightRemoved:
                 IsDeleted = true;

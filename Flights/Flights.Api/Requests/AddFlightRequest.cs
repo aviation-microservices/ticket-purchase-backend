@@ -13,7 +13,3 @@ public record AddFlightRequest(
     int Passengers,
     Guid Airplane
     );
-
-public record RemoveFlightRequest(
-    Guid FlightId
-);

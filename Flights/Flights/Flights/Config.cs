@@ -12,6 +12,7 @@ using Marten.Events.Aggregation;
 using Flights.Flights.FlightStatistics;
 using Flights.Flights.Subscriptions;
 using JasperFx.Core;
+using Flights.Flights.EditingFlight;
 
 namespace Flights.Flights;
 
@@ -29,6 +30,8 @@ public static class Config
         services.AddConsumer<HandleRemoveFlight>();
         services.AddConsumer<HandleReserveSeat>();
         services.AddConsumer<HandleUnreserveSeat>();
+        services.AddConsumer<HandleUnreserveSeat>();
+        services.AddConsumer<HandlerEditFlight>();
     }
 
     public static void AddQueryHandlers(IBusRegistrationConfigurator services)

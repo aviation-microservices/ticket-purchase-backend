@@ -20,6 +20,25 @@ public class FlightController(ICommandBus commandBus, IQuerySession querySession
     public async Task<IActionResult> GetFlight(Guid id) => 
         Ok(await querySession.LoadAsync<Flight>(id));
 
+    [HttpPut("{id}")]
+    public async Task<IActionResult> PutFlight(Guid id,EditFlightRequest request)
+    {
+        await commandBus.Publish(
+            Flights.EditingFlight.EditFlight.Create(
+                id,
+                request.DepartureDate,
+                request.ArrivalDate,
+                request.DepartureAirport,
+                request.ArrivalAirport,
+                request.AdultPrice,
+                request.ChildPrice,
+                request.Passengers,
+                request.Airplane
+            )
+        );
+        return Ok();
+    }
+
     [HttpGet]
     public async Task<IActionResult> GetFlights(
         string? from,
