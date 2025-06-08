@@ -1,0 +1,15 @@
+{
+  "projectPath": ".",
+  "outputPath": "aspirate-output",
+  "containerImageTags": [
+    "latest"
+  ],
+  "containerBuilder": "docker",
+  "outputFormat": "compose",
+  "privateRegistryEmail": "aspir8@aka.ms",
+  "secrets": {
+    "salt": "iR5MgT3ijLQNV7ni",
+    "hash": "vz4sNaMrNd7R\u002BYdaBSV3TI2xV1XjEVCZH\u002BmWygj/kcI=",
+    "secrets": {}
+  }
+}

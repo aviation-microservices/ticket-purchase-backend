@@ -13,6 +13,7 @@ namespace Reservations.Reservations
     {
         public DateTime ReservationDate { get; set; } = DateTime.Now;
         public bool IsConfirmed { get; set; } = false;
+        public bool IsCanceled { get; set; } = false;
         public Guid UserId { get; set; } = Guid.Empty;
         public Guid FlightId { get; set; } = Guid.Empty;
         public List<Passenger> Passengers { get; set; } = new();
@@ -73,6 +74,11 @@ namespace Reservations.Reservations
             ReservationFinalized.Create(reservationId, true)
         );
 
+        public void Cancel(Guid reservationId) =>
+            Enqueue(
+                ReservationCanceled.Create(reservationId)
+            );
+
         public override void Apply(ReservationEvent @event)
         {
             switch (@event)
@@ -101,6 +107,9 @@ namespace Reservations.Reservations
                     break;
                 case ReservationFinalized:
                     IsConfirmed = true;
+                    break;
+                case ReservationCanceled:
+                    IsCanceled = true;
                     break;
             }
         }

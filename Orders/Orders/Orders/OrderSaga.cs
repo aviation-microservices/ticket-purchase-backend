@@ -1,10 +1,12 @@
-﻿using Marten;
+﻿using Flights.Flights.UnreservingSeat;
+using Marten;
 using MassTransit;
 using Orders.Orders;
 using Orders.Orders.CompletingOrder;
 using Orders.Orders.ConfirmingOrder;
 using Orders.Payments;
 using Reservations.Reservations;
+using Tickets.Tickets.CancellingTicket;
 using Tickets.Tickets.CreatedTicket;
 using Tickets.Tickets.CreatingTicket;
 using static Orders.Orders.OrderEvent;
@@ -179,6 +181,13 @@ public class OrderSaga :
             .Publish(context => CompleteOrder.Create(context.Saga.CorrelationId))
             .Finalize());
         WhenEnter(Canceled, eventActivity => eventActivity
+            .Then(context =>
+            {
+                foreach (var sagaTicket in context.Saga.Tickets)
+                {
+                    context.Publish(new CancelTicket(sagaTicket));
+                }
+            })
             .Publish(context => new CanceledOrder(context.Saga.CorrelationId,context.Saga.ReservationId))
             .Finalize());
 

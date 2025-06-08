@@ -1,4 +1,4 @@
-﻿namespace Reservations.Api.Requests
+﻿namespace Reservations2.Api.Requests
 {
     public record MakeReservationRequest(
         DateTime ReservationDate,

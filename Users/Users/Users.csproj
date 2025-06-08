@@ -18,7 +18,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Users\GetShortUserInfo\" />
+    <Folder Include="Users\GettingShortUserInfo\" />
     <Folder Include="Users\RemovingUser\" />
     <Folder Include="Users\RegisteringUser\" />
   </ItemGroup>

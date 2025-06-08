@@ -1,4 +1,12 @@
 services:
+  ticket-purchase-frontend:
+    container_name: "ticket-purchase-frontend"
+    image: "kubix23/ticket-purchase-frontend:latest"
+    ports:
+    - target: 80
+      published: 20080
+    restart: unless-stopped
+
   aspire-dashboard:
     container_name: "aspire-dashboard"
     image: "mcr.microsoft.com/dotnet/aspire-dashboard:9.0"
@@ -6,11 +14,11 @@ services:
       DOTNET_DASHBOARD_UNSECURED_ALLOW_ANONYMOUS: "true"
     ports:
     - target: 18888
-      published: 18888
+      published: 28888
     restart: unless-stopped
   rabbit:
     container_name: "rabbit"
-    image: "rabbitmq:3-management"
+    image: "docker.io/library/rabbitmq:4.0-management"
     environment:
       RABBITMQ_DEFAULT_USER: "guest"
       RABBITMQ_DEFAULT_PASS: "!XBXPbuMUF!DrgVEpJlJw9"
@@ -18,9 +26,9 @@ services:
       OTEL_SERVICE_NAME: "rabbit"
     ports:
     - target: 5672
-      published: 5672
+      published: 25672
     - target: 15672
-      published: 15672
+      published: 25673
     restart: unless-stopped
   postgres:
     container_name: "postgres"
@@ -35,24 +43,30 @@ services:
       OTEL_SERVICE_NAME: "postgres"
     ports:
     - target: 5432
-      published: 5432
+      published: 25432
     restart: unless-stopped
-  postgres-pgweb:
-    container_name: "postgres-pgweb"
-    image: "docker.io/sosedoff/pgweb:0.16.2"
+  reservations2-api:
+    container_name: "reservations2-api"
+    image: "kubix23/reservations2-api:latest"
     environment:
+      OTEL_DOTNET_EXPERIMENTAL_OTLP_EMIT_EXCEPTION_LOG_ATTRIBUTES: "true"
+      OTEL_DOTNET_EXPERIMENTAL_OTLP_EMIT_EVENT_LOG_ATTRIBUTES: "true"
+      OTEL_DOTNET_EXPERIMENTAL_OTLP_RETRY: "in_memory"
+      ASPNETCORE_FORWARDEDHEADERS_ENABLED: "true"
+      HTTP_PORTS: "8080"
+      ConnectionStrings__reservations: "Host=postgres;Port=5432;Username=postgres;Password=0exeSZ3Zhap6zA0zIDeLQ2;Database=reservations"
+      ConnectionStrings__rabbit: "amqp://guest:!XBXPbuMUF!DrgVEpJlJw9@rabbit:5672"
       OTEL_EXPORTER_OTLP_ENDPOINT: "http://aspire-dashboard:18889"
-      OTEL_SERVICE_NAME: "postgres-pgweb"
+      OTEL_SERVICE_NAME: "reservations2-api"
     ports:
-    - target: 8081
-      published: 8081
-    command:
-    - "--bookmarks-dir=/.pgweb/bookmarks"
-    - "--sessions"
+    - target: 8080
+      published: 20000
+    - target: 8443
+      published: 20001
     restart: unless-stopped
   users-api:
     container_name: "users-api"
-    image: "users-api:latest"
+    image: "kubix23/users-api:latest"
     environment:
       OTEL_DOTNET_EXPERIMENTAL_OTLP_EMIT_EXCEPTION_LOG_ATTRIBUTES: "true"
       OTEL_DOTNET_EXPERIMENTAL_OTLP_EMIT_EVENT_LOG_ATTRIBUTES: "true"
@@ -65,7 +79,64 @@ services:
       OTEL_SERVICE_NAME: "users-api"
     ports:
     - target: 8080
-      published: 10000
+      published: 20002
     - target: 8443
-      published: 10001
+      published: 10003
+    restart: unless-stopped
+  orders-api:
+    container_name: "orders-api"
+    image: "kubix23/orders-api:latest"
+    environment:
+      OTEL_DOTNET_EXPERIMENTAL_OTLP_EMIT_EXCEPTION_LOG_ATTRIBUTES: "true"
+      OTEL_DOTNET_EXPERIMENTAL_OTLP_EMIT_EVENT_LOG_ATTRIBUTES: "true"
+      OTEL_DOTNET_EXPERIMENTAL_OTLP_RETRY: "in_memory"
+      ASPNETCORE_FORWARDEDHEADERS_ENABLED: "true"
+      HTTP_PORTS: "8080"
+      ConnectionStrings__orders: "Host=postgres;Port=5432;Username=postgres;Password=0exeSZ3Zhap6zA0zIDeLQ2;Database=orders"
+      ConnectionStrings__rabbit: "amqp://guest:!XBXPbuMUF!DrgVEpJlJw9@rabbit:5672"
+      OTEL_EXPORTER_OTLP_ENDPOINT: "http://aspire-dashboard:18889"
+      OTEL_SERVICE_NAME: "orders-api"
+    ports:
+    - target: 8080
+      published: 20004
+    - target: 8443
+      published: 20005
+    restart: unless-stopped
+  flights-api:
+    container_name: "flights-api"
+    image: "kubix23/flights-api:latest"
+    environment:
+      OTEL_DOTNET_EXPERIMENTAL_OTLP_EMIT_EXCEPTION_LOG_ATTRIBUTES: "true"
+      OTEL_DOTNET_EXPERIMENTAL_OTLP_EMIT_EVENT_LOG_ATTRIBUTES: "true"
+      OTEL_DOTNET_EXPERIMENTAL_OTLP_RETRY: "in_memory"
+      ASPNETCORE_FORWARDEDHEADERS_ENABLED: "true"
+      HTTP_PORTS: "8080"
+      ConnectionStrings__flights: "Host=postgres;Port=5432;Username=postgres;Password=0exeSZ3Zhap6zA0zIDeLQ2;Database=flights"
+      ConnectionStrings__rabbit: "amqp://guest:!XBXPbuMUF!DrgVEpJlJw9@rabbit:5672"
+      OTEL_EXPORTER_OTLP_ENDPOINT: "http://aspire-dashboard:18889"
+      OTEL_SERVICE_NAME: "flights-api"
+    ports:
+    - target: 8080
+      published: 20006
+    - target: 8443
+      published: 20007
+    restart: unless-stopped
+  tickets-api:
+    container_name: "tickets-api"
+    image: "kubix23/tickets-api:latest"
+    environment:
+      OTEL_DOTNET_EXPERIMENTAL_OTLP_EMIT_EXCEPTION_LOG_ATTRIBUTES: "true"
+      OTEL_DOTNET_EXPERIMENTAL_OTLP_EMIT_EVENT_LOG_ATTRIBUTES: "true"
+      OTEL_DOTNET_EXPERIMENTAL_OTLP_RETRY: "in_memory"
+      ASPNETCORE_FORWARDEDHEADERS_ENABLED: "true"
+      HTTP_PORTS: "8080"
+      ConnectionStrings__tickets: "Host=postgres;Port=5432;Username=postgres;Password=0exeSZ3Zhap6zA0zIDeLQ2;Database=tickets"
+      ConnectionStrings__rabbit: "amqp://guest:!XBXPbuMUF!DrgVEpJlJw9@rabbit:5672"
+      OTEL_EXPORTER_OTLP_ENDPOINT: "http://aspire-dashboard:18889"
+      OTEL_SERVICE_NAME: "tickets-api"
+    ports:
+    - target: 8080
+      published: 20008
+    - target: 8443
+      published: 20009
     restart: unless-stopped

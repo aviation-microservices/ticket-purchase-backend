@@ -32,7 +32,23 @@
         "ConnectionStrings__users": "MzTONMQDPagdCLB1sH5Zt1aOdQKD6gB1QUC4A0s8deWNTIlvhZaWielkwbIUs5jkCuXR14uvKnke\u002BfqbpLTSOe23pR84A3\u002ByvayKM50LG5\u002BpjkrctEal\u002B3FHIW5yic7kWnPwEMHXi7XCF5QLP/mk11TowUM=",
         "ConnectionStrings__rabbit": "MzTONMQDPagdCLB1s4Yn0cUBCmochFD/Gd3YeWI\u002Bd\u002BGKE8l7hJSXmKB\u002ByZ8\u002Bl8ekc4OlzZquKF016N2S07OECuuxtRgiTBXm\u002BOjP"
       },
-      "postgres-pgweb": {}
+      "postgres-pgweb": {},
+      "reservations2-api": {
+        "ConnectionStrings__reservations": "MzTONMQDPagdCLB1iutG0sc4Y5LNfw1s1Lf/3Us8deWNTIlvhZaWielkwbIUs5jkCuXR14uvKnke\u002BfqbpLTSOe23pR84A3\u002ByvayKM50LG5\u002BpjkrctEal\u002B3FHIW5yic7kWnPwEMHXi7XCF5QLP/mk0EL\u002B1kIeXrdZ50GE",
+        "ConnectionStrings__rabbit": "MzTONMQDPagdCLB1s4Yn0cUBCmochFD/Gd3YeWI\u002Bd\u002BGKE8l7hJSXmKB\u002ByZ8\u002Bl8ekc4OlzZquKF016N2S07OECuuxtRgiTBXm\u002BOjP"
+      },
+      "orders-api": {
+        "ConnectionStrings__orders": "MzTONMQDPagdCLB1ftjyINvm5lVtsrToFGelLEs8deWNTIlvhZaWielkwbIUs5jkCuXR14uvKnke\u002BfqbpLTSOe23pR84A3\u002ByvayKM50LG5\u002BpjkrctEal\u002B3FHIW5yic7kWnPwEMHXi7XCF5QLP/mkzVXp1kIb",
+        "ConnectionStrings__rabbit": "MzTONMQDPagdCLB1s4Yn0cUBCmochFD/Gd3YeWI\u002Bd\u002BGKE8l7hJSXmKB\u002ByZ8\u002Bl8ekc4OlzZquKF016N2S07OECuuxtRgiTBXm\u002BOjP"
+      },
+      "flights-api": {
+        "ConnectionStrings__flights": "MzTONMQDPagdCLB1fcMUNAAJoewpmN8hY35HUUs8deWNTIlvhZaWielkwbIUs5jkCuXR14uvKnke\u002BfqbpLTSOe23pR84A3\u002ByvayKM50LG5\u002BpjkrctEal\u002B3FHIW5yic7kWnPwEMHXi7XCF5QLP/mkxEvk1FgcTA==",
+        "ConnectionStrings__rabbit": "MzTONMQDPagdCLB1s4Yn0cUBCmochFD/Gd3YeWI\u002Bd\u002BGKE8l7hJSXmKB\u002ByZ8\u002Bl8ekc4OlzZquKF016N2S07OECuuxtRgiTBXm\u002BOjP"
+      },
+      "tickets-api": {
+        "ConnectionStrings__tickets": "MzTONMQDPagdCLB14gzsWYnbxSy\u002Bblpgxe2e50s8deWNTIlvhZaWielkwbIUs5jkCuXR14uvKnke\u002BfqbpLTSOe23pR84A3\u002ByvayKM50LG5\u002BpjkrctEal\u002B3FHIW5yic7kWnPwEMHXi7XCF5QLP/mk1k7u2FUcTA==",
+        "ConnectionStrings__rabbit": "MzTONMQDPagdCLB1s4Yn0cUBCmochFD/Gd3YeWI\u002Bd\u002BGKE8l7hJSXmKB\u002ByZ8\u002Bl8ekc4OlzZquKF016N2S07OECuuxtRgiTBXm\u002BOjP"
+      }
     }
   },
   "processAllComponents": true
