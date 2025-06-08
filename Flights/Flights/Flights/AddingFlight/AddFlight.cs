@@ -45,7 +45,6 @@ public class HandleAddFlight(IRepository<Flight> flightRepository)
 {
     public Task Consume(ConsumeContext<AddFlight> context)
     {
-        Console.WriteLine("Adding flight " + context.Message.FlightId);
         return flightRepository.Add(
         context.Message.FlightId,
         Flight.Add(
