@@ -1,6 +1,7 @@
 ﻿using Core.Marten.Commands;
 using Core.Marten.Repository;
 using MassTransit;
+using Microsoft.Extensions.Logging;
 
 namespace Users.Users.RegisteringUser;
 
@@ -30,21 +31,29 @@ public record RegisterUser(
         );
 }
 
-public class HandleRegisterUser(IRepository<User> userRepository) 
+public class HandleRegisterUser(IRepository<User> userRepository, ILogger logger) 
     : ICommandHandler<RegisterUser>
 {
     public Task Consume(ConsumeContext<RegisterUser> context)
     {
-        return userRepository.Add(
-            context.Message.UserId,
-            User.Register(
+        try
+        {
+            return userRepository.Add(
                 context.Message.UserId,
-                context.Message.FirstName,
-                context.Message.LastName,
-                context.Message.Email,
-                context.Message.DateOfBirth,
-                context.Message.Password
-            )
-        );
+                User.Register(
+                    context.Message.UserId,
+                    context.Message.FirstName,
+                    context.Message.LastName,
+                    context.Message.Email,
+                    context.Message.DateOfBirth,
+                    context.Message.Password
+                )
+            );
+        }
+        catch (Exception ex)
+        {
+            logger.Log(LogLevel.Information, ex.Message);
+            return Task.CompletedTask;
+        }
     }
 }

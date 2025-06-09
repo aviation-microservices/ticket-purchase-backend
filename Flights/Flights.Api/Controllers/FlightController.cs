@@ -16,8 +16,18 @@ public class FlightController(ICommandBus commandBus, IQuerySession querySession
 {
 
     [HttpGet("{id}")]
-    public async Task<IActionResult> GetFlight(Guid id) => 
-        Ok(await querySession.LoadAsync<Flight>(id));
+    public async Task<IActionResult> GetFlight(Guid id)
+    {
+        try
+        {
+            var flight = await querySession.LoadAsync<Flight>(id);
+            return Ok(flight);
+        }
+        catch (Exception e)
+        {
+            return NotFound($"Flight {id} not found");
+        }
+    }
 
     [HttpPut("{id}")]
     public async Task<IActionResult> PutFlight(Guid id,EditFlightRequest request)
