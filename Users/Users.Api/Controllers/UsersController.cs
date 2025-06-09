@@ -50,9 +50,10 @@ public class UsersController(ICommandBus commandBus, IQuerySession querySession)
     [HttpPost("Register")]
     public async Task<IActionResult> RegisterUser(RegisterUserRequest request)
     {
+        var id = Guid.NewGuid();
         await commandBus.Publish(
             Users.RegisteringUser.RegisterUser.Create(
-                Guid.NewGuid(),
+                id,
                 request.FirstName,
                 request.LastName,
                 request.Email,
@@ -60,7 +61,7 @@ public class UsersController(ICommandBus commandBus, IQuerySession querySession)
                 request.Password
             )
         );
-        return Ok();
+        return Ok(id);
     }
     
     [HttpPost("SignIn")]
