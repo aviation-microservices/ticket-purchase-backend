@@ -14,7 +14,6 @@ namespace Flights.Api.Controllers;
 [Route("api/[controller]")]
 public class FlightController(ICommandBus commandBus, IQuerySession querySession) : ControllerBase
 {
-    private const int PageSize = 10;
 
     [HttpGet("{id}")]
     public async Task<IActionResult> GetFlight(Guid id) => 
@@ -45,7 +44,8 @@ public class FlightController(ICommandBus commandBus, IQuerySession querySession
         string? to,
         DateTime? departureDate,
         DateTime? arrivalDate,
-        int page = 1
+        int page = 1,
+        int pageSize = 10
     ) => Ok(await querySession
         .Query<Flight>()
         .QueryGetFilter(new Dictionary<string, object?>
@@ -55,7 +55,7 @@ public class FlightController(ICommandBus commandBus, IQuerySession querySession
             { "departureDate", departureDate },
             { "arrivalDate", arrivalDate }
         })
-        .ToPagedListAsync(page, PageSize));
+        .ToPagedListAsync(page, pageSize));
 
     [HttpPost("AddFlight")]
     public async Task<IActionResult> AddFlight(AddFlightRequest request)
