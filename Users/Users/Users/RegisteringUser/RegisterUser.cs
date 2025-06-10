@@ -31,7 +31,7 @@ public record RegisterUser(
         );
 }
 
-public class HandleRegisterUser(IRepository<User> userRepository, ILogger logger) 
+public class HandleRegisterUser(IRepository<User> userRepository, ILogger<HandleRegisterUser> logger) 
     : ICommandHandler<RegisterUser>
 {
     public Task Consume(ConsumeContext<RegisterUser> context)
