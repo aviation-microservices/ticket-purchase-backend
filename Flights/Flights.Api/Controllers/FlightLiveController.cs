@@ -90,45 +90,47 @@ public class FlightLiveController(
     [HttpGet("TopPopularity")]
     public async Task GetTopPopularity(CancellationToken ct, int range = 5)
     {
-        var query = querySession
-            .Query<FlightStatistics>()
-            .ToList()
-            .Join(
-                querySession.Query<Flight>(),
-                s => s.Id,
-                f => f.Id,
-                (statistic, flight) => new
-                {
-                    statistic.Popularity,
-                    flight.ArrivalAirport,
-                    flight.DepartureAirport,
-                    Week = ISOWeek.GetWeekOfYear(flight.DepartureDate)
-                }
-            );
-
         await PrepareResponse(flightStatisticsSubscription,
-            async (_, _) => await SendResponse(
-                new
-                {
-                    TopArrivalAirport = query
-                        .GroupBy(q => q.ArrivalAirport)
-                        .OrderBy(group => group.Average(e => e.Popularity))
-                        .Take(range),
-                    TopDepartureAirport = query
-                        .GroupBy(q => q.DepartureAirport)
-                        .OrderBy(group => group.Average(e => e.Popularity))
-                        .Take(range),
-                    Week = query
-                        .GroupBy(q => q.Week)
-                        .OrderBy(group => group.Average(e => e.Popularity))
-                        .Take(range)
-                        .Select(e => new
+            async (_, _) =>
+            {
+                var query = querySession
+                    .Query<FlightStatistics>()
+                    .ToList()
+                    .Join(
+                        querySession.Query<Flight>(),
+                        s => s.Id,
+                        f => f.Id,
+                        (statistic, flight) => new
                         {
-                            from = ISOWeek.ToDateTime(DateTime.Now.Year, e.Key, DayOfWeek.Monday),
-                            to = ISOWeek.ToDateTime(DateTime.Now.Year, e.Key + 1, DayOfWeek.Monday)
-                        }),
-                },
-                ct),
+                            statistic.Popularity,
+                            flight.ArrivalAirport,
+                            flight.DepartureAirport,
+                            Week = ISOWeek.GetWeekOfYear(flight.DepartureDate)
+                        }
+                    );
+                await SendResponse(
+                    new
+                    {
+                        TopArrivalAirport = query
+                            .GroupBy(q => q.ArrivalAirport)
+                            .OrderBy(group => group.Average(e => e.Popularity))
+                            .Take(range),
+                        TopDepartureAirport = query
+                            .GroupBy(q => q.DepartureAirport)
+                            .OrderBy(group => group.Average(e => e.Popularity))
+                            .Take(range),
+                        Week = query
+                            .GroupBy(q => q.Week)
+                            .OrderBy(group => group.Average(e => e.Popularity))
+                            .Take(range)
+                            .Select(e => new
+                            {
+                                from = ISOWeek.ToDateTime(DateTime.Now.Year, e.Key, DayOfWeek.Monday),
+                                to = ISOWeek.ToDateTime(DateTime.Now.Year, e.Key + 1, DayOfWeek.Monday)
+                            }),
+                    },
+                    ct);
+            },
             ct
         );
     }

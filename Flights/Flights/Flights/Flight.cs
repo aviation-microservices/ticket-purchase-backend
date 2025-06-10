@@ -3,6 +3,7 @@ using Marten.Schema;
 using OpenTelemetry.Trace;
 using Flights.Flights;
 using Flights.Flights.AddingFlight;
+using Marten.Events;
 using static Flights.Flights.FlightEvent;
 
 namespace Flights.Flights;
@@ -10,8 +11,8 @@ namespace Flights.Flights;
 public class Flight
     : Aggregate<FlightEvent>
 {
-    public DateTime DepartureDate { get; set; } = new DateTime();
-    public DateTime ArrivalDate { get; set; } = new DateTime();
+    public DateTime DepartureDate { get; set; } = default;
+    public DateTime ArrivalDate { get; set; } = default;
     public string DepartureAirport { get; set; } = "";
     public string ArrivalAirport { get; set; } = "";
     public double AdultPrice { get; set; } = 0;

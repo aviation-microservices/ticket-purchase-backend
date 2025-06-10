@@ -20,16 +20,6 @@ public static class Config
         Flights.Config.AddQueryHandlers(cfg);
     }
 
-    public static IServiceCollection AddAirplaneModule(this IServiceCollection services) =>
-        services
-            .AddMarten(opt => opt.ConfigureAirplane())
-            .AddAsyncDaemon(DaemonMode.HotCold)
-            .UseLightweightSessions()
-            .UseNpgsqlDataSource()
-            .InitializeWith()
-            .Services
-            .AddAirplane();
-
     public static IServiceCollection AddFlightModule(this IServiceCollection services) =>
         services
             .AddMarten()
@@ -38,6 +28,11 @@ public static class Config
             .UseNpgsqlDataSource()
             .InitializeWith()
             .Services
-            .ConfigureMarten((sp, opt) => opt.ConfigureFlight(sp))
-            .AddFlight();
+            .ConfigureMarten((sp, opt) =>
+            {
+                opt.ConfigureFlight(sp);
+                opt.ConfigureAirplane();
+            })
+            .AddFlight()
+            .AddAirplane();
 }

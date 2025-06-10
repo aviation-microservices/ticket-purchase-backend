@@ -14,11 +14,20 @@ namespace Flights.Api.Controllers;
 [Route("api/[controller]")]
 public class FlightController(ICommandBus commandBus, IQuerySession querySession) : ControllerBase
 {
-    private const int PageSize = 10;
 
     [HttpGet("{id}")]
-    public async Task<IActionResult> GetFlight(Guid id) => 
-        Ok(await querySession.LoadAsync<Flight>(id));
+    public async Task<IActionResult> GetFlight(Guid id)
+    {
+        try
+        {
+            var flight = await querySession.LoadAsync<Flight>(id);
+            return Ok(flight);
+        }
+        catch (Exception e)
+        {
+            return NotFound($"Flight {id} not found");
+        }
+    }
 
     [HttpPut("{id}")]
     public async Task<IActionResult> PutFlight(Guid id,EditFlightRequest request)
@@ -45,17 +54,23 @@ public class FlightController(ICommandBus commandBus, IQuerySession querySession
         string? to,
         DateTime? departureDate,
         DateTime? arrivalDate,
-        int page = 1
-    ) => Ok(await querySession
-        .Query<Flight>()
-        .QueryGetFilter(new Dictionary<string, object?>
-        {
-            { "from", from },
-            { "to", to },
-            { "departureDate", departureDate },
-            { "arrivalDate", arrivalDate }
-        })
-        .ToPagedListAsync(page, PageSize));
+        int page = 1,
+        int pageSize = 10
+    ) => Ok(new
+    {
+        currentPage = page,
+        maxPage = Math.Floor(querySession.Query<Flight>().Count() / (float)pageSize),
+        flights = await querySession
+            .Query<Flight>()
+            .QueryGetFilter(new Dictionary<string, object?>
+            {
+                { "from", from },
+                { "to", to },
+                { "departureDate", departureDate },
+                { "arrivalDate", arrivalDate }
+            })
+            .ToPagedListAsync(page, pageSize)
+    });
 
     [HttpPost("AddFlight")]
     public async Task<IActionResult> AddFlight(AddFlightRequest request)
