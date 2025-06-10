@@ -56,16 +56,21 @@ public class FlightController(ICommandBus commandBus, IQuerySession querySession
         DateTime? arrivalDate,
         int page = 1,
         int pageSize = 10
-    ) => Ok(await querySession
-        .Query<Flight>()
-        .QueryGetFilter(new Dictionary<string, object?>
-        {
-            { "from", from },
-            { "to", to },
-            { "departureDate", departureDate },
-            { "arrivalDate", arrivalDate }
-        })
-        .ToPagedListAsync(page, pageSize));
+    ) => Ok(new
+    {
+        currentPage = page,
+        maxPage = Math.Floor(querySession.Query<Flight>().Count() / (float)pageSize),
+        flights = await querySession
+            .Query<Flight>()
+            .QueryGetFilter(new Dictionary<string, object?>
+            {
+                { "from", from },
+                { "to", to },
+                { "departureDate", departureDate },
+                { "arrivalDate", arrivalDate }
+            })
+            .ToPagedListAsync(page, pageSize)
+    });
 
     [HttpPost("AddFlight")]
     public async Task<IActionResult> AddFlight(AddFlightRequest request)
