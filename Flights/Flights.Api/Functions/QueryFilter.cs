@@ -1,5 +1,6 @@
 ﻿using Flights.Flights;
 using System.Linq;
+using JasperFx.Core;
 
 namespace Flights.Api.Functions;
 
@@ -10,7 +11,7 @@ public static class QueryFilterFunctions
         IDictionary<string, object?> filterList
         )
     {
-        query = query.Where(s => s.DepartureDate != default);
+        query = query.Where(s => !string.IsNullOrEmpty(s.DepartureAirport));
         if (filterList.ContainsKey("from") && filterList["from"] != null)
             query = query.Where(x => x.DepartureAirport.Contains((filterList["from"] as string)!));
 
