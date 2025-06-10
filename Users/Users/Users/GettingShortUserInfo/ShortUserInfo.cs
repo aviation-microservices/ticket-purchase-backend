@@ -12,7 +12,7 @@ using Users.Users.RemovingUser;
 
 namespace Users.Users.GettingShortUserInfo;
 
-public record ShortUserInfo(Guid Id, string Email, IList<ActualOrderShortInfo> Orders, IList<ReservationShortInfo> Reservations);
+public record ShortUserInfo(Guid Id, string Email, IDictionary<Guid,ActualOrderShortInfo> Orders, IDictionary<Guid, ReservationShortInfo> Reservations);
 
 public class ShortUserInfoProjection :
     SingleStreamProjection<ShortUserInfo>
@@ -24,10 +24,16 @@ public class ShortUserInfoProjection :
 
     public ShortUserInfo Create(UserEvent.UserRegistered started)
     {
-        return new ShortUserInfo(started.UserId, started.Email, new List<ActualOrderShortInfo>(), new List<ReservationShortInfo>());
+        return new ShortUserInfo(started.UserId, started.Email,
+            new Dictionary<Guid,ActualOrderShortInfo>(),
+            new Dictionary<Guid, ReservationShortInfo>());
     }
-    public void Apply(ActualOrderShortInfo e, ShortUserInfo shortUserInfo) => shortUserInfo.Orders.Add(e);
-    public void Apply(ReservationShortInfo e, ShortUserInfo shortUserInfo) => shortUserInfo.Reservations.Add(e);
+
+    public void Apply(ActualOrderShortInfo e, ShortUserInfo shortUserInfo) => 
+        shortUserInfo.Orders[e.OrderId] = e;
+
+    public void Apply(ReservationShortInfo e, ShortUserInfo shortUserInfo) =>
+        shortUserInfo.Reservations[e.ReservationId] = e;
 }
 
 public class ShortUserInfoHandler(IDocumentSession documentSession):
