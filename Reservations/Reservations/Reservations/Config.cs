@@ -10,6 +10,7 @@ using Reservations.Reservations.AddingPassenger;
 using Reservations.Reservations.RemovingPassenger;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Reservations.Reservations.MakingReservation;
+using Reservations.Reservations.CancelingReservation;
 
 namespace Reservations.Reservations
 {
@@ -27,6 +28,7 @@ namespace Reservations.Reservations
             services.AddConsumer<HandlePayForReservation>();
             services.AddConsumer<HandleAddPassenger>();
             services.AddConsumer<HandleRemovePassenger>();
+            services.AddConsumer<HandleCancelReservation>();
         }
 
         public static void AddSaga(IBusRegistrationConfigurator services) =>

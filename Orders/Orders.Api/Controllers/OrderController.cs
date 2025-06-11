@@ -18,7 +18,7 @@ public class OrderController(ICommandBus commandBus, IQuerySession querySession)
     }
 
     [HttpGet("{reservationId}")]
-    public async Task<IActionResult> GetOrdersByReservation([FromQuery] Guid reservationId)
+    public async Task<IActionResult> GetOrdersByReservation(Guid reservationId)
     {
         return Ok(await querySession.Query<Order>().FirstAsync(x => x.Reservation == reservationId));
     }

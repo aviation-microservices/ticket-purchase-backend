@@ -1,4 +1,5 @@
 ﻿using Core.Marten.Rabbit;
+using System;
 
 namespace Tickets.Tickets.CreatedTicket;
 
@@ -7,6 +8,7 @@ public class CreatedTicketTransformer() : ITransformIntoRabbitEvent<Ticket, Crea
 {
     public CreatedTicket Transform(Ticket projection)
     {
+        Console.WriteLine("Created ticket");
         return new CreatedTicket(projection.OrderId,projection.Id);
     }
 }
