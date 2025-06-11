@@ -59,7 +59,7 @@ public class FlightController(ICommandBus commandBus, IQuerySession querySession
     ) => Ok(new
     {
         currentPage = page,
-        maxPage = Math.Floor(querySession.Query<Flight>().Count() / (float)pageSize),
+        maxPage = Math.Ceiling(querySession.Query<Flight>().Count(s => !string.IsNullOrEmpty(s.DepartureAirport)) / (float)pageSize),
         flights = await querySession
             .Query<Flight>()
             .QueryGetFilter(new Dictionary<string, object?>
