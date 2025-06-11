@@ -28,7 +28,7 @@ public class OrderController(ICommandBus commandBus, IQuerySession querySession)
     {
         await commandBus.Publish(
             Orders.CancelingOrder.CancelOrder.Create(
-                Guid.NewGuid(),
+                id,
                 OrderStatus.OrderCancelByUser
             )
         );

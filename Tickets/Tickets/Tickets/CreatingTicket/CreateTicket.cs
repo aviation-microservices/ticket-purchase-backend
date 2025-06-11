@@ -10,7 +10,8 @@ public record CreateTicket(
     string LastName,
     int Seat,
     Guid FlightId,
-    Guid OrderId
+    Guid OrderId,
+    Guid UserId
 )
 {
     public static CreateTicket Create(
@@ -19,14 +20,16 @@ public record CreateTicket(
         string lastName,
         int seat,
         Guid flightId,
-        Guid orderId) =>
+        Guid orderId,
+        Guid userId) =>
         new(
             ticketId,
             firstName,
             lastName,
             seat,
             flightId,
-            orderId
+            orderId,
+            userId
         );
 }
 
@@ -43,7 +46,8 @@ public class HandleCreateTicket(IRepository<Ticket> ticketRepository)
                 context.Message.LastName,
                 context.Message.Seat,
                 context.Message.FlightId,
-                context.Message.OrderId
+                context.Message.OrderId,
+                context.Message.UserId
             )
         );
     }

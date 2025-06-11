@@ -99,9 +99,10 @@ public class OrderSaga :
                                 Guid.NewGuid(),
                                 passenger.Split(',')[0],
                                 passenger.Split(',')[1],
-                                Random.Shared.Next(),
+                                Random.Shared.Next() % 60,
                                 order.FlightId,
-                                order.Id
+                                order.Id,
+                                order.UserId
                             ));
                         }
                     }

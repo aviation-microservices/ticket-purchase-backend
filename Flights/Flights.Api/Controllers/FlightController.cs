@@ -75,9 +75,10 @@ public class FlightController(ICommandBus commandBus, IQuerySession querySession
     [HttpPost("AddFlight")]
     public async Task<IActionResult> AddFlight(AddFlightRequest request)
     {
+        var id = Guid.NewGuid();
         await commandBus.Publish(
             Flights.AddingFlight.AddFlight.Create(
-                Guid.NewGuid(),
+                id,
                 request.DepartureDate,
                 request.ArrivalDate,
                 request.DepartureAirport,
@@ -88,7 +89,7 @@ public class FlightController(ICommandBus commandBus, IQuerySession querySession
                 request.Airplane
             )
         );
-        return Ok();
+        return Ok(id);
     }
 
     [HttpDelete("RemoveFlight/{flightId}")]

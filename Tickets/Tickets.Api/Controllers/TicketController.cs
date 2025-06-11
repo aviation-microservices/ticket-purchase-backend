@@ -13,13 +13,13 @@ namespace Tickets.Api.Controllers;
 [Route("api/[controller]")]
 public class TicketController(ICommandBus commandBus, IQuerySession querySession) : ControllerBase
 {
-    [HttpGet]
-    public async Task<IActionResult> GetTickets()
+    [HttpGet("{userId}")]
+    public async Task<IActionResult> GetTickets(Guid userId)
     {   
-        return Ok(await querySession.Query<Ticket>().ToListAsync());
+        return Ok(await querySession.Query<Ticket>().Where(e => e.UserId == userId).ToListAsync());
     }
 
-    [HttpGet("{id}")]
+    [HttpGet("{userId}/{id}")]
     public async Task<IActionResult> GetTicket(Guid id)
     {
         return Ok(await querySession.LoadAsync<Ticket>(id));
