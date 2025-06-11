@@ -33,11 +33,17 @@ public class RabbitSubscription<TProjection, TEvent> : SubscriptionBase
         IDocumentOperations operations,
         CancellationToken cancellationToken)
     {
-        var id = page.Events[0].StreamId;
-        var aggregate = 
-            await operations.LoadAsync<TProjection>(id, cancellationToken) ?? throw new NonExistentStreamException(id);
-        var t = Transformer.Transform(aggregate);
-        await EventBus.Publish(t, cancellationToken);
+
+        foreach (var @event in page.Events)
+        {
+            await EventBus.Publish(
+                Transformer.Transform(
+                    await operations.LoadAsync<TProjection>(@event.StreamId, cancellationToken) ??
+                    throw new NonExistentStreamException(@event.StreamId)
+                ),
+                cancellationToken
+            );
+        }
 
         return NullChangeListener.Instance;
     }

@@ -14,13 +14,15 @@ public class Ticket
     public string Status { get; set; } = string.Empty;
     public Guid FlightId { get; set; }
     public Guid OrderId { get; set; }
+    public Guid UserId { get; set; }
     private Ticket(
         Guid ticketId,
         string firstName,
         string lastName,
         int seat,
         Guid flightId,
-        Guid orderId) =>
+        Guid orderId,
+        Guid userId) =>
         Enqueue(
             TicketCreated.Create(
                 ticketId,
@@ -28,7 +30,8 @@ public class Ticket
                 lastName,
                 seat,
                 flightId,
-                orderId
+                orderId,
+                userId
             )
         );
 
@@ -40,8 +43,9 @@ public class Ticket
         string lastName,
         int seat,
         Guid flightId,
-        Guid orderId
-    ) => new(ticketId, firstName, lastName, seat, flightId, orderId);
+        Guid orderId,
+        Guid userId
+    ) => new(ticketId, firstName, lastName, seat, flightId, orderId, userId);
 
     public void Validate(
         Guid ticketId
@@ -69,6 +73,7 @@ public class Ticket
                 Seat = ticketCreated.Seat;
                 FlightId = ticketCreated.FlightId;
                 OrderId = ticketCreated.OrderId;
+                UserId = ticketCreated.UserId;
                 break;
             case TicketValidated ticketValidated:
                 Status = "Validated";

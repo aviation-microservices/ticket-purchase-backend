@@ -9,7 +9,8 @@ public abstract record TicketEvent
         string LastName,
         int Seat,
         Guid FlightId,
-        Guid OrderId
+        Guid OrderId,
+        Guid UserId
     ) :TicketEvent
     {
         public static TicketCreated Create(
@@ -18,14 +19,16 @@ public abstract record TicketEvent
             string lastName,
             int seat,
             Guid flightId,
-            Guid orderId) =>
+            Guid orderId,
+            Guid userId) =>
             new(
                 ticketId,
                 firstName,
                 lastName,
                 seat,
                 flightId,
-                orderId
+                orderId,
+                userId
             );
     }
 

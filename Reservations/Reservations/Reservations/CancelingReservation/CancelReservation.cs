@@ -5,15 +5,15 @@ using Reservations.Reservations.FinalizingReservation;
 
 namespace Reservations.Reservations.CancelingReservation;
 
-public record CancelingReservation(Guid ReservationId)
+public record CancelReservation(Guid ReservationId)
 {
-    public static CancelingReservation Create(Guid reservationId) => new(reservationId);
+    public static CancelReservation Create(Guid reservationId) => new(reservationId);
 }
 
 
-public class CancelingReservationHandler(IRepository<Reservation> reservationRepository) : ICommandHandler<CancelingReservation>
+public class HandleCancelReservation(IRepository<Reservation> reservationRepository) : ICommandHandler<CancelReservation>
 {
-    public async Task Consume(ConsumeContext<CancelingReservation> context)
+    public async Task Consume(ConsumeContext<CancelReservation> context)
     {
         await reservationRepository.GetAndUpdate(
             context.Message.ReservationId,

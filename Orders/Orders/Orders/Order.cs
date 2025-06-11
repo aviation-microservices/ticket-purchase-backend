@@ -52,10 +52,13 @@ public class Order : Aggregate<OrderEvent>
         Enqueue(
             OrderTicketsConfirmed.Create(Id, ticketsId)
         );
-    public void Cancel(OrderStatus status) =>
+    public void Cancel(OrderStatus status)
+    {
+        if(status != OrderStatus.Started) return;
         Enqueue(
             OrderCanceled.Create(Id, status)
         );
+    }
 
     public void Complete() =>
         Enqueue(
@@ -81,10 +84,10 @@ public class Order : Aggregate<OrderEvent>
                 Status = OrderStatus.OrderConfirmed;
                 break;
             case OrderPaymentConfirmed:
-                Status = Status.HasFlag(OrderStatus.TicketsCreated) ? OrderStatus.ConfirmedAll : OrderStatus.PaymentConfirmed;
+                Status = Status == OrderStatus.TicketsCreated ? OrderStatus.ConfirmedAll : OrderStatus.PaymentConfirmed;
                 break;
             case OrderTicketsConfirmed orderTicketsConfirmed:
-                Status = Status.HasFlag(OrderStatus.PaymentConfirmed) ? OrderStatus.ConfirmedAll : OrderStatus.PaymentConfirmed;
+                Status = Status == OrderStatus.PaymentConfirmed ? OrderStatus.ConfirmedAll : OrderStatus.TicketsCreated;
                 TicketsId = orderTicketsConfirmed.TicketsId;
                 break;
             case OrderCanceled orderCanceled:

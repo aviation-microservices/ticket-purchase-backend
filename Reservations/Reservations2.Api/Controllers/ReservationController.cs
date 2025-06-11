@@ -73,7 +73,7 @@ namespace Reservations2.Api.Controllers
         public async Task<IActionResult> CancelingReservations(Guid id)
         {
             await commandBus.Publish(
-                Reservations.Reservations.CancelingReservation.CancelingReservation.Create(id)
+                Reservations.Reservations.CancelingReservation.CancelReservation.Create(id)
                 );
             return Ok();
         }
